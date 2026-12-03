@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 465" fill="none">
+<title>Three terraced strata in the shape of the Silt mark</title>
+<defs>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2=".3" gradientUnits="objectBoundingBox" gradientTransform="rotate(18)"><stop stop-color="#e5eeb1"/><stop offset=".44" stop-color="#bfd58b"/><stop offset="1" stop-color="#98b56b"/></linearGradient>
+  <radialGradient id="air"><stop stop-color="#657948" stop-opacity=".35"/><stop offset="1" stop-color="#3a4934" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge"><stop stop-color="#819866"/><stop offset=".56" stop-color="#c5d894"/><stop offset="1" stop-color="#587349"/></linearGradient>
+  <pattern id="dots" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".56" fill="#395333" opacity=".32"/></pattern>
+  <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse" patternTransform="matrix(1.2 .46 -.79 .61 300 150)"><path d="M0 0 H29 M0 0 V29" stroke="#889b6c" stroke-width=".75"/></pattern>
+  <radialGradient id="fade"><stop offset=".56" stop-color="#fff"/><stop offset="1"/></radialGradient>
+  <mask id="grid-fade"><ellipse cx="340" cy="260" rx="335" ry="202" fill="url(#fade)"/></mask>
+  <path id="ribbon" d="M0 42 H107 L177 0 H336 V57 H177 L107 99 H0 Z"/>
+</defs>
+<ellipse cx="362" cy="244" rx="323" ry="186" fill="url(#air)"/>
+<rect width="680" height="465" fill="url(#grid)" mask="url(#grid-fade)" opacity=".3"/>
+
+<g transform="translate(240 67)">
+<g transform="translate(0 24) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 22) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 20) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 18) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 16) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 14) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 12) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 10) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 8) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 6) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 4) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 2) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 0) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="url(#top)" stroke="#d3e4a0" stroke-width="1.5"/><use href="#ribbon" fill="url(#dots)"/></g></g>
+<g transform="translate(182 123)">
+<g transform="translate(0 24) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 22) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 20) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 18) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 16) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 14) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 12) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 10) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 8) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 6) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 4) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 2) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 0) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="url(#top)" stroke="#d3e4a0" stroke-width="1.5"/><use href="#ribbon" fill="url(#dots)"/></g></g>
+<g transform="translate(124 179)">
+<g transform="translate(0 24) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 22) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 20) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 18) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 16) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 14) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 12) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 10) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#435b41" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 8) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 6) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 4) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 2) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="translate(0 0) matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="#728962" stroke="url(#edge)" stroke-width="1.25"/></g>
+<g transform="matrix(1.18 .41 -.58 .56 0 0)"><use href="#ribbon" fill="url(#top)" stroke="#d3e4a0" stroke-width="1.5"/><use href="#ribbon" fill="url(#dots)"/></g></g>
+</svg>
