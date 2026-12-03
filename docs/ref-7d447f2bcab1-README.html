@@ -21,7 +21,7 @@
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button></header>
 <div class="layout"><nav id="nav" aria-label="Documentation"><a href="index.html" class="home-nav">Documentation home</a><a class="nav-litepaper" href="litepaper.html">Litepaper</a><p class="nav-group">Start here</p><a href="network.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M3 18h5l5-5h8 M3 13h5l5-5h8 M3 8h5l5-5h8"/></svg>How Silt works</a><a href="tokenomics.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M3 5h5v5h6v4h7 M3 19h18"/></svg>SILT tokenomics</a><a href="launch.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M4 16l6-6 4 4 6-9 M15 5h5v5"/></svg>Nodes &amp; mainnet launch</a><p class="nav-group">Use Silt</p><a href="siltcli.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M3 5h18v14H3z M6 9l3 3-3 3 M12 15h5"/></svg>siltcli</a><a href="browser-wallet.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M4 6h15v4 M3 8h17v12H3z M15 12h6v4h-6z"/></svg>Browser wallet</a><a href="alpha-markets.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M5 5v14 M3 10h4v5H3z M12 3v18 M10 7h4v5h-4z M19 6v13 M17 11h4v4h-4z"/></svg>Alpha Market</a><p class="nav-group">Build a subnet</p><a href="subnet-guide.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M3 15h5v5H3z M16 15h5v5h-5z M9 3h6v5H9z M12 8v3H5.5v4 M12 11h6.5v4"/></svg>Subnet participants</a><a href="bittensor-pilot.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M3 5h7v6H3z M14 14h7v6h-7z M7 11v6h7 M11 14l3 3-3 3"/></svg>Bring a Bittensor subnet</a><a href="developers.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16"/></svg>RPC &amp; extrinsics</a><p class="nav-group">Protocol</p><a href="review.html" ><svg viewBox="0 0 24 24" aria-hidden="true" class="glyph"><path d="M4 4h15v16H4z M7 9l2 2 4-5 M7 16h8"/></svg>Audit &amp; readiness</a></nav><main id="main" tabindex="-1"><div class="crumb"><a href="index.html">Docs</a><span>/</span>Silt Wallet for Chromium</div><article><p class="source-path">Repository guide · <code>tools/browser-extension/README.md</code></p><h1 id="silt-wallet-for-chromium">Silt Wallet for Chromium</h1>
 <p>Silt Wallet runs as a popup or a full browser tab in Brave and Chrome. Select <strong>Expand</strong> at the top of the popup to open the current view with the same accounts and network. You can stake, trade on funded alpha/SILT order books, configure automatic purchases and check rewards in either view. Use the terminal to run a miner or operate a chain validator. <a href="ref-ae2bd6c3ac9f-PERSONAL-LOCALNET.html">Personal localnet guide</a> · <a href="ref-e33c3d427457-SILTCLI.html">siltcli guide</a></p>
-<p>This wallet supports Silt SDK v25 and reads miner rewards by the coldkey that owns the alpha. This includes work signed by a rotated hotkey and alpha directed into another validator’s stake. When reviewing an older v16 block it uses that block’s participant directory and marks the verified amount as a lower bound if the directory cannot identify a paid operator.</p>
+<p>This wallet supports the ML-DSA-only Silt v32 chain and historical SDK releases through v31 and reads miner rewards by the coldkey that owns the alpha. This includes work signed by a rotated hotkey and alpha directed into another validator’s stake. When reviewing an older v16 block it uses that block’s participant directory and marks the verified amount as a lower bound if the directory cannot identify a paid operator.</p>
 <h2 id="load-the-extension-and-connect">Load the extension and connect</h2>
 <ol>
 <li>Start your personal localnet. Open your browser’s extensions manager, enable <strong>Developer mode</strong>, then choose <strong>Load unpacked</strong> and select the folder containing this README.</li>
@@ -41,31 +41,7 @@
 <li><strong>Import wallet file</strong> accepts either the encrypted JSON backup and its original password or a 32-byte <code>wallet.key</code> created by siltcli and a new encryption password.</li>
 <li>To use an extension-created account from the terminal, unlock it in <strong>Manage accounts</strong>, open <strong>Export key for siltcli</strong> and confirm the password to download the raw key. The exported file grants spending access. Keep it private. If you intend to bond with the personal launcher, create the operator account in the terminal first, then watch or import it in the browser.</li>
 </ul>
-<p><strong>Use Bittensor account</strong> imports an English sr25519 recovery phrase. Enter the same derivation path and phrase passphrase you used in your original wallet. Confirm that the <strong>Linked Bittensor address</strong> in Accounts matches your original. Spending with this key requires Silt SDK v16 through v27. <strong>Create account</strong> continues to create a quantum-resistant ML-DSA-65 key. Wallet files, phrases and passwords stay in the extension. Public account queries go to the selected RPC.</p>
-<p>In <strong>Manage accounts</strong>, a linked key has two public addresses.</p>
-<table>
-<thead>
-<tr>
-<th>When you want to…</th>
-<th>Address to use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Receive SILT, alpha or mining rewards</td>
-<td>Copy <strong>Silt receiving address</strong> from Wallet. Any Silt client can send here.</td>
-</tr>
-<tr>
-<td>Identify a subnet worker in Bittensor tools</td>
-<td>If you linked the worker’s hotkey, use <strong>Linked Bittensor address</strong>. This is the same hotkey address the miner or validator uses in its Bittensor wallet. A linked coldkey displays its own coldkey address.</td>
-</tr>
-<tr>
-<td>Watch or fund that Bittensor identity from a compatible Silt client</td>
-<td>Enter <code>bittensor:</code> followed by the full linked address. The client resolves it to the same Silt receiving account.</td>
-</tr>
-</tbody>
-</table>
-<p>The two addresses both start with 5. When sharing a plain address for a Silt payment, always copy the Silt receiving address. Both signing schemes support encrypted Silt Wallet backups. The sr25519 <strong>Export key for siltcli</strong> option writes a password-protected <code>wallet.key</code>, which <strong>Import wallet file</strong> can also open. <a href="repository.html#ref-c4450751ab97">Finalized browser nomination using a Bittensor key</a></p>
+<p>New accounts, recovery and signing use ML-DSA-65. Older sr25519 records remain available for historical balance checks and backup export. Use a new Silt account for deposits. A prefix-42 address alone does not identify the signing scheme. Ask the recipient to copy the receiving address from their ML-DSA-65 Silt account.</p>
 <p>For mining alone, copy the public address from <strong>Wallet</strong> and run <code>./silt-localnet mine --to YOUR_PUBLIC_ADDRESS --until 8</code> from the repository. The miner needs only the public receiving address.</p>
 <h2 id="stake-and-check-earnings">Stake and check earnings</h2>
 <p>Open <strong>Staking</strong> once NPoS is finalized. Watch accounts can inspect positions. To submit a staking action, use a signing account and review the fee source.</p>
