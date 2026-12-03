@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#192019">
+  <meta name="color-scheme" content="light dark">
   <title>Silt — A universal incentive layer</title>
   <meta name="description" content="Silt is a blockchain for rewarding any kind of task. Explore subnets, SILT, and the native Alpha Market.">
   <link rel="icon" href="assets/silt.svg" type="image/svg+xml">
+  <script src="docs/theme.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,6 +18,13 @@
       <nav aria-label="Main navigation">
         <a href="#protocol">Protocol</a><a href="docs/">Docs</a><a class="repo" href="https://github.com/project-silt/silt">GitHub</a>
       </nav>
+      <div class="appearance"><label for="appearance">Appearance</label>
+        <span class="picker"><select id="appearance">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select></span>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -35,7 +43,7 @@
     <section aria-labelledby="protocol" class="shell protocol">
       <h2 id="protocol">How Silt works</h2>
       <div class="columns">
-        <article><h3>Define the work</h3><p>A subnet chooses what miners do, how validators grade it and how contributors share its alpha token.</p><a href="docs/subnet-guide.html">Subnet guide</a></article>
+        <article><h3>Define the work</h3><p>Subnet registration opens after the chain finalizes its first nominated proof-of-stake (NPoS) block. Each subnet chooses the work, how to grade it and how to share its alpha token.</p><a href="docs/subnet-guide.html">Subnet guide</a></article>
         <article><h3>Secure the chain</h3><p>Miners earn the first SILT through proof of work. After the handoff, elected validators and their nominators earn SILT for securing the chain.</p><a href="docs/tokenomics.html">SILT tokenomics</a></article>
         <article><h3>Trade on the book</h3><p>Each alpha token has a trading pair against SILT. Buyers fund bids and sellers fund asks. An order fills when their prices meet.</p><a href="docs/alpha-markets.html">Alpha Market</a></article>
       </div>

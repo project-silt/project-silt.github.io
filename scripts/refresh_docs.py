@@ -46,7 +46,7 @@ def main():
                 raise ValueError("unexpected handbook entry: " + name)
             files[name] = package.read(entry)
     required = {"index.html", "bittensor-pilot.html", "browser-wallet.html", "review.html",
-                "litepaper.html", "notices.html", "docs.css", "docs.js", "search-index.js"}
+                "litepaper.html", "notices.html", "docs.css", "docs.js", "search-index.js", "theme.js"}
     if not required.issubset(files):
         raise ValueError("incomplete handbook snapshot")
     if OUTPUT.is_symlink() or RECORD.is_symlink():
