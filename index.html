@@ -40,7 +40,7 @@
       <div class="shell hero-layout">
         <div class="intro">
           <h1 id="intro">A universal<br>incentive layer<span>.</span></h1>
-          <p>Set a task and reward the people who do it. Each subnet has its own rules and pays in its own token. One blockchain secures the work, the rewards and the market where those tokens trade.</p>
+          <p>Set a task and reward the people who do it. Each subnet chooses how to grade the work and pays contributors in its own token. Silt secures the payouts and runs the order books where those tokens trade against SILT.</p>
           <div class="actions"><a class="button" href="docs/join.html">Join mainnet</a><a class="text-link" href="docs/bittensor-pilot.html">Bring a Bittensor subnet</a></div>
         </div>
         <div class="art" aria-hidden="true">
@@ -52,12 +52,12 @@
       <h2 id="protocol">How Silt works</h2>
       <div class="columns">
         <article><h3>Define the work</h3><p>Each subnet chooses which tasks it rewards, how to grade the work and how to share its alpha token among contributors.</p><a href="docs/subnet-guide.html">Subnet guide</a></article>
-        <article><h3>Secure the chain</h3><p>Mining distributes the first SILT. The chain can switch to nominated proof of stake after at least 400,000 mining blocks and a funded four-validator handoff. Once the first staking block is final, anyone can register a subnet.</p><a href="docs/join.html#mine-to-your-own-wallet">Mine SILT</a></article>
+        <article><h3>Secure the chain</h3><p>Mainnet opened with CPU mining. Block 400,000 is the earliest final mining block. Four funded validators must be elected and certify the handoff. Subnet registration opens after the first finalized staking block.</p><a href="docs/join.html#mine-to-your-own-wallet">Mine SILT</a> · <a href="https://siltapp.io/#explorer">Follow live blocks</a></article>
         <article><h3>Trade on the book</h3><p>Each alpha token has a trading pair against SILT. Buyers fund bids and sellers fund asks. An order fills when their prices meet.</p><a href="docs/alpha-markets.html">Alpha Market</a></article>
       </div>
     </section>
     <section class="shell example" aria-labelledby="pilot">
-      <div><h2 id="pilot">Bring a Bittensor<br> subnet to Silt.</h2><p>Keep the task and scoring code. The guide shows how to replace Finney registration and weight submissions, enroll Silt keys, run a real miner and validator, and check each participant’s alpha balance.</p><a class="dark-button" href="docs/bittensor-pilot.html">Open the migration guide</a></div>
+      <div><h2 id="pilot">Bring a Bittensor<br> subnet to Silt.</h2><p>Try one task on a local Silt network. Enroll the miner and validator, publish the miner’s endpoint, then trace a signed response from its grade to each participant’s alpha payout.</p><a class="dark-button" href="docs/bittensor-pilot.html">Open the migration guide</a></div>
       <figure>
         <figcaption>Stocktensor on a local Silt network<span>STOCK earned in one graded period</span></figcaption>
         <dl>
@@ -66,7 +66,7 @@
           <div><dt>Independent staker</dt><dd>0.010792998</dd></div>
           <div><dt>Subnet owner</dt><dd>0.45</dd></div>
         </dl>
-        <a href="docs/bittensor-pilot.html#what-the-participants-earned">View the payout and receipts</a>
+        <a href="https://siltapp.io/#subnets/recorded/SN1">Explore the localnet payout</a>
       </figure>
     </section>
   </main>
