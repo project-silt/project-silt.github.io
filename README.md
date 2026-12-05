@@ -2,8 +2,8 @@
 
 The organization homepage introduces Silt and links to its handbook, litepaper and subnet migration guide. GitHub Pages serves the contents of `main` from the repository root. The site is static and uses no remote fonts, wallet connection, analytics or RPC endpoint.
 
-- [Silt homepage](https://project-silt.github.io/)
-- [Handbook](https://project-silt.github.io/docs/)
+- [Silt homepage](https://siltnetwork.org/)
+- [Handbook](https://siltnetwork.org/docs/)
 - [Chain, CLI and handbook source](https://github.com/project-silt/silt)
 - [Wallet source](https://github.com/project-silt/wallet)
 
