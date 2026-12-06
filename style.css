@@ -156,3 +156,102 @@ h2,h3,p,dl,figure{margin:0}h2{font-weight:570;letter-spacing:-.068em;font-size:c
 @media (max-width: 640px) {
   .hero .art { width: 100%; height: 13rem; margin-block: 1.65rem; }
 }
+
+.availability {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.availability p {
+  display: flex;
+  align-items: baseline;
+  gap: 1.4rem;
+  padding-block: 1.05rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.availability strong { flex: none; color: var(--ink); }
+.chapter, .network-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.chapter + .chapter { border-top: 1px solid var(--line); }
+.chapter-intro h2 {
+  max-width: 13ch;
+  text-wrap: balance;
+  font-size: clamp(2.5rem, 4.7vw, 4.65rem);
+}
+.chapter-intro > p, .migration p, .work-examples p,
+.trade-example p, .network-facts p, .inline-detail p {
+  color: var(--muted);
+  line-height: 1.58;
+  font-size: 1.05rem;
+  max-width: 55ch;
+}
+.chapter-intro > p { margin-top: 1.25rem; }
+.chapter h3, .trade-example figcaption { font-weight: 600; letter-spacing: -.035em; }
+.work-examples h3, .trade-example figcaption { font-size: 1.2rem; margin: 0 0 1.2rem; }
+.work-examples details, .inline-detail, .network-facts details { border-top: 1px solid var(--rule); }
+.work-examples details:last-child { border-bottom: 1px solid var(--rule); }
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  cursor: pointer;
+  list-style: none;
+  padding-block: 1rem;
+  font-size: 1.06rem;
+  font-weight: 580;
+  line-height: 1.4;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+" / ""; flex: none; color: var(--accent); font-size: 1.35em; }
+details[open] > summary::after { content: "−" / ""; }
+summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.work-examples summary { font-size: clamp(1.22rem, 2vw, 1.55rem); letter-spacing: -.025em; }
+.work-examples details[open] > summary { color: var(--accent); }
+.work-examples p, .inline-detail p, .network-facts details p { padding-bottom: 1.15rem; }
+.inline-detail { margin-top: 1.65rem; }
+.trade-example, .migration { padding: clamp(1.4rem, 3vw, 2.8rem); border-radius: 1.2rem; }
+.trade-example { background: var(--panel); }
+.trade-example dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: .7rem;
+}
+.trade-example dt { color: var(--muted); }
+.trade-example dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.trade-total { border-top: 1px solid var(--rule); }
+.trade-total dd { font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 580; letter-spacing: -.045em; }
+.trade-example p { margin: .9rem 0 1.1rem; font-size: 1rem; }
+.network-band {
+  --ink: #f5f6e8;
+  --muted: #d1ddc9;
+  --accent: #d7eba1;
+  --rule: #607461;
+  --focus: #efd093;
+  background: #20392f;
+  color: var(--ink);
+}
+.network-facts > p { margin-block: 1.4rem; }
+.supply { display: flex; flex-wrap: wrap; gap: 1.6rem 3rem; }
+.supply div { display: flex; flex-direction: column-reverse; gap: .4rem; }
+.supply dd { margin: 0; color: var(--accent); font-size: clamp(2rem, 3.9vw, 3.8rem); line-height: 1; letter-spacing: -.06em; }
+.supply dt { font-size: .95rem; }
+.network-action { display: inline-flex; gap: .8rem; margin-top: 1.3rem; color: var(--accent); font-weight: 600; }
+.migration { border: 1px solid var(--rule); }
+.migration h3 { margin: 0; font-size: clamp(1.65rem, 2.8vw, 2.65rem); line-height: 1.12; }
+.migration p { margin: 1rem 0 1.5rem; }
+.migration a { gap: .8rem; }
+.build-chapter + footer, main + footer { margin-top: 0 !important; }
+@media (max-width: 720px) {
+  .availability p { display: block; font-size: .95rem; }
+  .availability strong { display: block; margin-bottom: .15rem; }
+  .chapter, .network-inner { grid-template-columns: 1fr; gap: 1.8rem; }
+  .chapter-intro h2 { max-width: 17ch; }
+}

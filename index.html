@@ -8,7 +8,7 @@
   <meta name="description" content="Silt is a blockchain for rewarding any kind of task. Explore subnets, SILT, and the native Alpha Market.">
   <link rel="icon" href="assets/silt.svg" type="image/svg+xml">
   <script src="docs/theme.js?v=2"></script>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,25 +40,97 @@
       <div class="shell hero-layout">
         <div class="intro">
           <h1 id="intro">A universal<br>incentive layer<span>.</span></h1>
-          <p>Silt is a shared blockchain for <strong>subnets</strong>—networks built around a particular kind of work. Each subnet sets its own rules and pays contributors in its own token.</p>
-          <div class="actions"><a class="button" href="docs/join.html">Join mainnet <span aria-hidden="true">→</span></a></div>
+          <p>Silt is a shared blockchain for <strong>subnets</strong>. A subnet is a network built to reward a particular kind of work with its own token.</p>
+          <div class="actions"><a class="button" href="docs/join.html">Join mainnet <span aria-hidden="true">→</span></a><a class="text-link" href="#work">Explore rewards <span aria-hidden="true">↓</span></a></div>
         </div>
         <div class="art" aria-hidden="true">
           <img src="assets/strata.svg" width="680" height="465" alt="" fetchpriority="high">
         </div>
       </div>
     </section>
-    <section aria-labelledby="protocol" class="shell protocol">
-      <h2 id="protocol">How Silt works</h2>
-      <div class="columns">
-        <article><h3>Define the work</h3><p>Each subnet chooses which tasks it rewards, how to grade the work and how to share its alpha token among contributors.</p><a href="docs/subnet-guide.html">Subnet guide</a></article>
-        <article><h3>Trade subnet tokens</h3><p>Each alpha token has a trading pair against SILT. Buyers fund bids and sellers fund asks. An order fills when their prices meet.</p><a href="docs/alpha-markets.html">Alpha Market</a></article>
-        <article><h3>Secure the chain</h3><p>Under the planned upgrade, Silt validators would confirm blocks using a consensus mechanism based on the Stellar Consensus Protocol (SCP). Run a node to earn SILT.</p><a href="docs/join.html">Run a node</a></article>
+    <div class="availability">
+      <p class="shell"><strong>Mainnet today</strong><span>CPU mining is live. You can try subnets on a practice network while mainnet registration is closed.</span></p>
+    </div>
+
+    <section id="protocol" class="shell chapter" aria-labelledby="work">
+      <div class="chapter-intro">
+        <h2 id="work">What earns a reward?</h2>
+        <p>Sometimes software can check an answer. Sometimes it takes a person who knows the subject. Subnet workers are called miners, and graders are called validators. The subnet publishes the scoring rules and reward split. Silt records the result and distributes the tokens.</p>
+      </div>
+      <div class="work-examples">
+        <h3>Example subnet designs</h3>
+        <details name="work-example" open>
+          <summary>Translate a passage</summary>
+          <p>A translator submits a passage. Fluent reviewers check whether it preserves the meaning and tone. The subnet can split the reward between the translator and the reviewers.</p>
+        </details>
+        <details name="work-example">
+          <summary>Check a calculation</summary>
+          <p>A worker submits an answer that a program can verify. If the answer passes, the worker can earn the whole reward. This task can run without a human grader.</p>
+        </details>
+        <details name="work-example">
+          <summary>Reproduce an experiment</summary>
+          <p>A research group could reward a team for following a published method and sharing its measurements. A carefully documented failure to reproduce the result could earn just as much as a successful replication.</p>
+        </details>
       </div>
     </section>
-    <section class="shell example" aria-labelledby="pilot">
-      <h2 id="pilot">Bring a Bittensor subnet to Silt.</h2>
-      <div><p>Bring your existing Bittensor subnet to Silt while keeping its miner tasks and validator scoring logic. The migration guide walks you through registering your subnet on a local Silt network, running one task and verifying the payout.</p><a class="dark-button" href="docs/bittensor-pilot.html">Follow the migration guide</a></div>
+
+    <section class="shell chapter market-chapter" aria-labelledby="markets">
+      <div class="chapter-intro">
+        <h2 id="markets">What can you do with a subnet token?</h2>
+        <p>Each subnet’s token is called <strong>alpha</strong>. You can hold it, send it to someone, or trade it for <strong>SILT</strong>, the shared chain’s currency. Each alpha has its own order book in Silt’s built-in Alpha Market.</p>
+        <details class="inline-detail">
+          <summary>Can I back someone who grades work?</summary>
+          <p>On a subnet that rewards graders, you can stake its alpha with a subnet validator and share in that validator’s earnings after commission. You receive that subnet’s token.</p>
+        </details>
+      </div>
+      <figure class="trade-example">
+        <figcaption>A trade on the order book</figcaption>
+        <dl>
+          <div><dt>Example buyer’s offer</dt><dd>0.10 SILT per token</dd></div>
+          <div><dt>You sell</dt><dd>10 subnet tokens</dd></div>
+          <div class="trade-total"><dt>You receive before fees</dt><dd>1.00 SILT</dd></div>
+        </dl>
+        <p>The buyer commits SILT when placing the order. You can sell at that price while enough of the offer remains. With no matching buyer, you can leave a sell order open.</p>
+        <a href="https://localnet.siltapp.io/#trade">Try the practice market <span aria-hidden="true">↗</span></a>
+      </figure>
+    </section>
+
+    <section class="network-band" aria-labelledby="network">
+      <div class="shell network-inner">
+        <div class="chapter-intro">
+          <h2 id="network">Who earns SILT?</h2>
+          <p>SILT pays the people who secure the shared chain. Today, anyone can run a CPU miner. The miner whose block is accepted earns its reward, which becomes spendable after 100 more blocks.</p>
+          <a class="network-action" href="docs/join.html">Run a node <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="network-facts">
+          <dl class="supply">
+            <div><dt>Lifetime SILT supply cap</dt><dd>21 million</dd></div>
+            <div><dt>Initial reward per block</dt><dd>0.25 SILT</dd></div>
+          </dl>
+          <p>The reward halves every 42 million blocks. Silt started at zero supply, with no presale or founder allocation.</p>
+          <details>
+            <summary>How would validators earn SILT?</summary>
+            <p>Under the planned upgrade, block 400,000 would be the last mined block. From block 400,001, Silt validators would confirm blocks using a mechanism based on the Stellar Consensus Protocol (SCP).</p>
+            <p>To earn rewards, an operator would run a node and permanently bond 10 SILT per account. Accounts with verified, timely participation would split each block’s reward equally. Ten qualifying accounts would earn 0.025 SILT each at the initial rate.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell chapter build-chapter" aria-labelledby="build">
+      <div class="chapter-intro">
+        <h2 id="build">Build a subnet</h2>
+        <p>Choose who can join, how work gets checked, and who earns a share. You can freeze those rules at registration or allow changes between rounds. Silt handles accounts, payouts, and trading. You can test the whole loop locally before mainnet registration opens.</p>
+        <details class="inline-detail">
+          <summary>How does registration work?</summary>
+          <p>Choose an unused token ticker and pay the registration cost in SILT. That SILT is burned. The price starts at 1 SILT, rises after a registration, and falls back toward 1 over time. A registered subnet keeps its place even if it pauses work.</p>
+        </details>
+      </div>
+      <div class="migration">
+        <h3 id="pilot">Bring a Bittensor subnet to Silt</h3>
+        <p>Keep your miner tasks and validator scoring logic. The tutorial walks you through connecting those workers to a local Silt network, grading one job, and checking the payout.</p>
+        <a class="dark-button" href="docs/bittensor-pilot.html">Follow the migration guide <span aria-hidden="true">→</span></a>
+      </div>
     </section>
   </main>
   <footer class="shell"><a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="28" height="28" alt="">Silt</a><nav aria-label="Footer navigation"><a href="docs/join.html">Run a node</a><a href="docs/litepaper.html">Litepaper</a><a href="docs/siltcli.html">Command-line guide</a><a href="docs/review.html">Readiness</a><a href="docs/browser-wallet.html">Wallet</a></nav></footer>
