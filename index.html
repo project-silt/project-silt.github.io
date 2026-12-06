@@ -8,14 +8,36 @@
   <meta name="description" content="Silt is a blockchain for rewarding any kind of task. Explore subnets, SILT, and the native Alpha Market.">
   <link rel="icon" href="assets/silt.svg" type="image/svg+xml">
   <script src="docs/theme.js?v=2"></script>
-  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="homepage.js?v=1"></script>
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="shell bar">
       <a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="37" height="37" alt="">Silt</a>
-      <nav aria-label="Main navigation">
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="explore-toggle" aria-expanded="false" aria-controls="explore-panel" hidden>Explore <span aria-hidden="true"></span></button>
+        <div id="explore-panel" class="explore-panel" hidden inert>
+          <div class="panel-clip">
+            <div class="shell explore-links">
+              <div class="explore-sections">
+                <p>On this page</p>
+                <a href="#work">Work and rewards</a>
+                <a href="#markets">Subnet tokens</a>
+                <a href="#network">Earning SILT</a>
+                <a href="#build">Build a subnet</a>
+              </div>
+              <div class="explore-resources">
+                <p>Resources</p>
+                <a href="docs/join.html">Join mainnet</a>
+                <a href="docs/">Documentation</a>
+                <a href="https://siltapp.io/">Siltapp</a>
+                <a href="https://github.com/project-silt/silt">GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
         <a href="docs/join.html">Join mainnet</a><a href="docs/">Docs</a><a href="https://siltapp.io/">Siltapp</a><a class="repo" href="https://github.com/project-silt/silt">GitHub</a>
       </nav>
       <fieldset class="appearance" id="appearance">
@@ -35,6 +57,7 @@
       </fieldset>
     </div>
   </header>
+  <div class="nav-shade" aria-hidden="true"></div>
   <main id="main">
     <section class="hero" aria-labelledby="intro">
       <div class="shell hero-layout">
@@ -54,33 +77,41 @@
 
     <section id="protocol" class="shell chapter" aria-labelledby="work">
       <div class="chapter-intro">
-        <h2 id="work">What earns a reward?</h2>
+        <h2 id="work" tabindex="-1">What earns a reward?</h2>
         <p>Sometimes software can check an answer. Sometimes it takes a person who knows the subject. Subnet workers are called miners, and graders are called validators. The subnet publishes the scoring rules and reward split. Silt records the result and distributes the tokens.</p>
       </div>
       <div class="work-examples">
         <h3>Example subnet designs</h3>
         <details name="work-example" open>
           <summary>Translate a passage</summary>
-          <p>A translator submits a passage. Fluent reviewers check whether it preserves the meaning and tone. The subnet can split the reward between the translator and the reviewers.</p>
+          <div class="fold-body">
+            <p>A translator submits a passage. Fluent reviewers check whether it preserves the meaning and tone. The subnet can split the reward between the translator and the reviewers.</p>
+          </div>
         </details>
         <details name="work-example">
           <summary>Check a calculation</summary>
-          <p>A worker submits an answer that a program can verify. If the answer passes, the worker can earn the whole reward. This task can run without a human grader.</p>
+          <div class="fold-body">
+            <p>A worker submits an answer that a program can verify. If the answer passes, the worker can earn the whole reward. This task can run without a human grader.</p>
+          </div>
         </details>
         <details name="work-example">
           <summary>Reproduce an experiment</summary>
-          <p>A research group could reward a team for following a published method and sharing its measurements. A carefully documented failure to reproduce the result could earn just as much as a successful replication.</p>
+          <div class="fold-body">
+            <p>A research group could reward a team for following a published method and sharing its measurements. A carefully documented failure to reproduce the result could earn just as much as a successful replication.</p>
+          </div>
         </details>
       </div>
     </section>
 
     <section class="shell chapter market-chapter" aria-labelledby="markets">
       <div class="chapter-intro">
-        <h2 id="markets">What can you do with a subnet token?</h2>
+        <h2 id="markets" tabindex="-1">What can you do with a subnet token?</h2>
         <p>Each subnet’s token is called <strong>alpha</strong>. You can hold it, send it to someone, or trade it for <strong>SILT</strong>, the shared chain’s currency. Each alpha has its own order book in Silt’s built-in Alpha Market.</p>
         <details class="inline-detail">
           <summary>Can I back someone who grades work?</summary>
-          <p>On a subnet that rewards graders, you can stake its alpha with a subnet validator and share in that validator’s earnings after commission. You receive that subnet’s token.</p>
+          <div class="fold-body">
+            <p>On a subnet that rewards graders, you can stake its alpha with a subnet validator and share in that validator’s earnings after commission. You receive that subnet’s token.</p>
+          </div>
         </details>
       </div>
       <figure class="trade-example">
@@ -98,7 +129,7 @@
     <section class="network-band" aria-labelledby="network">
       <div class="shell network-inner">
         <div class="chapter-intro">
-          <h2 id="network">Who earns SILT?</h2>
+          <h2 id="network" tabindex="-1">Who earns SILT?</h2>
           <p>SILT pays the people who secure the shared chain. Today, anyone can run a CPU miner. The miner whose block is accepted earns its reward, which becomes spendable after 100 more blocks.</p>
           <a class="network-action" href="docs/join.html">Run a node <span aria-hidden="true">→</span></a>
         </div>
@@ -110,8 +141,10 @@
           <p>The reward halves every 42 million blocks. Silt started at zero supply, with no presale or founder allocation.</p>
           <details>
             <summary>How would validators earn SILT?</summary>
-            <p>Under the planned upgrade, block 400,000 would be the last mined block. From block 400,001, Silt validators would confirm blocks using a mechanism based on the Stellar Consensus Protocol (SCP).</p>
-            <p>To earn rewards, an operator would run a node and permanently bond 10 SILT per account. Accounts with verified, timely participation would split each block’s reward equally. Ten qualifying accounts would earn 0.025 SILT each at the initial rate.</p>
+            <div class="fold-body">
+              <p>Under the planned upgrade, block 400,000 would be the last mined block. From block 400,001, Silt validators would confirm blocks using a mechanism based on the Stellar Consensus Protocol (SCP).</p>
+              <p>To earn rewards, an operator would run a node and permanently bond 10 SILT per account. Accounts with verified, timely participation would split each block’s reward equally. Ten qualifying accounts would earn 0.025 SILT each at the initial rate.</p>
+            </div>
           </details>
         </div>
       </div>
@@ -119,11 +152,13 @@
 
     <section class="shell chapter build-chapter" aria-labelledby="build">
       <div class="chapter-intro">
-        <h2 id="build">Build a subnet</h2>
+        <h2 id="build" tabindex="-1">Build a subnet</h2>
         <p>Choose who can join, how work gets checked, and who earns a share. You can freeze those rules at registration or allow changes between rounds. Silt handles accounts, payouts, and trading. You can test the whole loop locally before mainnet registration opens.</p>
         <details class="inline-detail">
           <summary>How does registration work?</summary>
-          <p>Choose an unused token ticker and pay the registration cost in SILT. That SILT is burned. The price starts at 1 SILT, rises after a registration, and falls back toward 1 over time. A registered subnet keeps its place even if it pauses work.</p>
+          <div class="fold-body">
+            <p>Choose an unused token ticker and pay the registration cost in SILT. That SILT is burned. The price starts at 1 SILT, rises after a registration, and falls back toward 1 over time. A registered subnet keeps its place even if it pauses work.</p>
+          </div>
         </details>
       </div>
       <div class="migration">

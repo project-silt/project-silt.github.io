@@ -255,3 +255,169 @@ summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   .chapter, .network-inner { grid-template-columns: 1fr; gap: 1.8rem; }
   .chapter-intro h2 { max-width: 17ch; }
 }
+
+/* The header and its panel share a surface so the navigation stays anchored. */
+:root {
+  --ease-out: cubic-bezier(.22, .74, .22, 1);
+  --menu-surface: light-dark(#f4f5eb, #1c251f);
+  scroll-padding-block-start: 5.5rem;
+}
+.mast {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--menu-surface) 90%, transparent);
+  -webkit-backdrop-filter: saturate(135%) blur(18px);
+  backdrop-filter: saturate(135%) blur(18px);
+}
+.mast[data-menu-open] { background: var(--menu-surface); }
+.bar { height: 4.25rem; border-bottom: 0; }
+.skip { z-index: 20; }
+.explore-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .52rem;
+  min-height: 2.75rem;
+  padding: .45rem .8rem;
+  border: 0;
+  border-radius: 2rem;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 560;
+  cursor: pointer;
+}
+.explore-toggle:hover, .explore-toggle[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.explore-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.explore-toggle span {
+  width: .49rem;
+  height: .49rem;
+  border-right: 1.6px solid;
+  border-bottom: 1.6px solid;
+  transform: translateY(-.11rem) rotate(45deg);
+}
+.explore-toggle[aria-expanded="true"] span { transform: translateY(.11rem) rotate(225deg); }
+.explore-panel {
+  position: absolute;
+  z-index: 1;
+  inset: 100% 0 auto;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  background: var(--menu-surface);
+  box-shadow: 0 20px 30px -30px #0a2014a6;
+}
+.explore-toggle[hidden], .explore-panel[hidden] { display: none; }
+.mast[data-menu-open] .explore-panel { grid-template-rows: 1fr; visibility: visible; }
+.panel-clip { min-height: 0; overflow: hidden; }
+.explore-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 1.8rem 2.5rem;
+  max-height: calc(100dvh - 4.25rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.explore-links p { margin-bottom: .75rem; color: var(--muted); font-size: .86rem; }
+.explore-links a { display: table; padding: .22rem 0; }
+.explore-sections a { font-size: clamp(1.45rem, 2.6vw, 2.35rem); letter-spacing: -.045em; line-height: 1.16; }
+.explore-resources a { line-height: 1.6; }
+.nav-shade {
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: #11201836;
+}
+.mast[data-menu-open] + .nav-shade { opacity: 1; visibility: visible; pointer-events: auto; }
+
+main summary { position: relative; padding-inline-end: 2.25rem; }
+main summary::after, main summary::before {
+  content: "";
+  position: absolute;
+  right: .36rem;
+  top: 50%;
+  width: .81rem;
+  height: 1.6px;
+  background: var(--accent);
+}
+main details[open] > summary::after { content: ""; }
+main summary::after { transform: rotate(90deg); }
+main details[open] > summary::after { transform: rotate(0); }
+.fold-body { min-block-size: 0; overflow: hidden; }
+.chapter h2:focus-visible, .network-inner h2:focus-visible { outline-offset: .2em; }
+
+@media (max-width: 720px) {
+  .mast .bar { height: auto; }
+  .mast.has-explore .bar {
+    display: flex;
+    min-height: 3.9rem;
+    padding-block: .35rem;
+    gap: .35rem;
+  }
+  .mast.has-explore .main-nav { margin-inline-start: auto; }
+  .has-explore .main-nav > a { display: none; }
+  .mast .explore-links { max-height: calc(100dvh - 4rem); }
+  .explore-links { gap: 1.3rem; padding-block: 1.1rem 1.7rem; }
+  .explore-links a { padding-block: .42rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .explore-panel {
+    transition: grid-template-rows 300ms var(--ease-out), visibility 0s linear 300ms;
+  }
+  .mast[data-menu-open] .explore-panel { transition-delay: 0s; }
+  .explore-links { opacity: 0; transform: translateY(-.6rem); transition: opacity 180ms ease, transform 290ms var(--ease-out); }
+  .mast[data-menu-open] .explore-links { opacity: 1; transform: none; }
+  .nav-shade { transition: opacity 280ms ease, visibility 0s linear 280ms; }
+  .mast[data-menu-open] + .nav-shade { transition-delay: 0s; }
+  .explore-toggle span, main summary::after { transition: transform 260ms var(--ease-out); }
+  .button, .dark-button, .explore-toggle, .theme-option svg { transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--ease-out); }
+  .button:active, .dark-button:active { transform: scale(.975); }
+  .button span, .dark-button span, .text-link span { display: inline-block; transition: transform 220ms var(--ease-out); }
+  @media (hover: hover) {
+    .button:hover span, .dark-button:hover span { transform: translateX(.22rem); }
+    .text-link:hover span { transform: translateY(.16rem); }
+  }
+  @supports selector(details::details-content) {
+    main details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 300ms var(--ease-out), opacity 220ms ease,
+                  content-visibility 300ms allow-discrete;
+    }
+    main details[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+  }
+  @supports (animation-timeline: view()) {
+    .hero .art img {
+      animation: strata-scroll linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .trade-example, .migration, .network-facts {
+      animation: panel-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+@keyframes strata-scroll {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(5%) scale(1.065); }
+}
+@keyframes panel-arrive {
+  from { transform: translateY(.9rem); opacity: .84; }
+  to { transform: none; opacity: 1; }
+}
+@media print {
+  .mast { position: static; }
+  .explore-toggle, .explore-panel, .nav-shade { display: none; }
+}
