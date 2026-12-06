@@ -40,8 +40,8 @@
       <div class="shell hero-layout">
         <div class="intro">
           <h1 id="intro">A universal<br>incentive layer<span>.</span></h1>
-          <p>Set a task and reward the people who do it. Each subnet chooses how to grade the work and pays contributors in its own token. Silt secures the network.</p>
-          <div class="actions"><a class="button" href="docs/join.html">Join mainnet</a><a class="text-link" href="docs/bittensor-pilot.html">Bring a Bittensor subnet</a></div>
+          <p>Silt is a shared blockchain where each subnet defines the work it rewards and pays contributors in its own token.</p>
+          <div class="actions"><a class="button" href="docs/join.html">Join mainnet</a></div>
         </div>
         <div class="art" aria-hidden="true">
           <img src="assets/strata.svg" width="680" height="465" alt="" fetchpriority="high">
@@ -52,22 +52,13 @@
       <h2 id="protocol">How Silt works</h2>
       <div class="columns">
         <article><h3>Define the work</h3><p>Each subnet chooses which tasks it rewards, how to grade the work and how to share its alpha token among contributors.</p><a href="docs/subnet-guide.html">Subnet guide</a></article>
+        <article><h3>Trade subnet tokens</h3><p>Each alpha token has a trading pair against SILT. Buyers fund bids and sellers fund asks. An order fills when their prices meet.</p><a href="docs/alpha-markets.html">Alpha Market</a></article>
         <article><h3>Secure the chain</h3><p>Silt’s planned consensus mechanism is based on the Stellar Consensus Protocol (SCP). Run a node to earn SILT.</p><a href="docs/join.html">Run a node</a></article>
-        <article><h3>Trade on the book</h3><p>Each alpha token has a trading pair against SILT. Buyers fund bids and sellers fund asks. An order fills when their prices meet.</p><a href="docs/alpha-markets.html">Alpha Market</a></article>
       </div>
     </section>
     <section class="shell example" aria-labelledby="pilot">
-      <div><h2 id="pilot">Bring a Bittensor<br> subnet to Silt.</h2><p>Try one task on a local Silt network. Enroll the miner and validator, publish the miner’s endpoint, then trace a signed response from its grade to each participant’s alpha payout.</p><a class="dark-button" href="docs/bittensor-pilot.html">Open the migration guide</a></div>
-      <figure>
-        <figcaption>Stocktensor on a local Silt network<span>STOCK earned in one graded period</span></figcaption>
-        <dl>
-          <div><dt>Miner</dt><dd>1.025</dd></div>
-          <div><dt>Validator</dt><dd>1.014207002</dd></div>
-          <div><dt>Independent staker</dt><dd>0.010792998</dd></div>
-          <div><dt>Subnet owner</dt><dd>0.45</dd></div>
-        </dl>
-        <a href="https://localnet.siltapp.io/#subnets/recorded/SN1">Explore the localnet payout</a>
-      </figure>
+      <h2 id="pilot">Bring a Bittensor subnet to Silt.</h2>
+      <div><p>Bring your existing Bittensor subnet to Silt while keeping its miner tasks and validator scoring logic. The migration guide walks you through registering your subnet on a local Silt network, running one task and verifying the payout.</p><a class="dark-button" href="docs/bittensor-pilot.html">Follow the migration guide</a></div>
     </section>
   </main>
   <footer class="shell"><a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="28" height="28" alt="">Silt</a><nav aria-label="Footer navigation"><a href="docs/join.html">Run a node</a><a href="docs/litepaper.html">Litepaper</a><a href="docs/siltcli.html">Command-line guide</a><a href="docs/review.html">Readiness</a><a href="docs/browser-wallet.html">Wallet</a></nav></footer>
