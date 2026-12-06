@@ -388,13 +388,21 @@ main details[open] > summary::after { transform: rotate(0); }
   }
   @supports selector(details::details-content) {
     main details::details-content {
+      /* Keep the grid measurable while its native disclosure closes in WebKit. */
       display: grid;
+      content-visibility: visible;
+      visibility: hidden;
       grid-template-rows: 0fr;
       opacity: 0;
       transition: grid-template-rows 300ms var(--ease-out), opacity 220ms ease,
-                  content-visibility 300ms allow-discrete;
+                  visibility 0s linear 300ms;
     }
-    main details[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+    main details[open]::details-content {
+      visibility: visible;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition-delay: 0s;
+    }
   }
   @supports (animation-timeline: view()) {
     .hero .art img {
