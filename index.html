@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/silt.svg" type="image/svg+xml">
   <script src="docs/theme.js?v=3"></script>
   <script defer src="homepage.js?v=1"></script>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,10 +23,12 @@
             <div class="shell explore-links">
               <div class="explore-sections">
                 <p>On this page</p>
-                <a href="#work">Work and rewards</a>
-                <a href="#markets">Subnet tokens</a>
-                <a href="#network">Earning SILT</a>
-                <a href="#build">Build a subnet</a>
+                <a href="#work">What Silt is</a>
+                <a href="#dec19">What happens December 19</a>
+                <a href="#wallet">Get the wallet</a>
+                <a href="#earn">Ways to earn</a>
+                <a href="#markets">Trade</a>
+                <a href="#details">Details</a>
               </div>
               <div class="explore-resources">
                 <p>Resources</p>
@@ -63,8 +65,8 @@
       <div class="shell hero-layout">
         <div class="intro">
           <h1 id="intro">A universal<br>incentive layer<span>.</span></h1>
-          <p>Silt is a shared blockchain for <strong>subnets</strong>. A subnet is a network built to reward a particular kind of work with its own token.</p>
-          <div class="actions"><a class="button" href="docs/join.html">Mine SILT <span aria-hidden="true">→</span></a><a class="text-link" href="docs/roadmap.html">The plan <span aria-hidden="true">→</span></a><a class="text-link" href="#work">Explore rewards <span aria-hidden="true">↓</span></a></div>
+          <p>Silt is a public blockchain that pays people, in digital tokens, for useful work. Anyone can start a <strong>subnet</strong>: a small network that sets a task and rewards the people who do it with its own token.</p>
+          <div class="actions"><a class="button" href="#dec19">What changes December 19 <span aria-hidden="true">↓</span></a><a class="text-link" href="#wallet">Get the wallet <span aria-hidden="true">↓</span></a><a class="text-link" href="docs/roadmap.html">The plan <span aria-hidden="true">→</span></a></div>
         </div>
         <div class="art" aria-hidden="true">
           <img src="assets/strata.svg" width="680" height="465" style="max-width:100%" alt="" fetchpriority="high">
@@ -72,29 +74,26 @@
       </div>
     </section>
     <div class="availability">
-      <p class="shell"><strong>Mainnet today</strong><span>CPU mining is live on Linux and through Docker. Mining is the only way to get SILT now. It ends at block 400,000, and Silt v2 begins at 400,001. <a href="docs/join.html">v47 is required before block 300,000</a>: the chain installs v47 at that block, and nodes on v46 or older stop following it.</span></p>
-    </div>
-    <div class="availability">
-      <p class="shell"><strong>Silt Wallet 4 is out</strong><span>Get it on the <a href="https://chromewebstore.google.com/detail/fcmfhgmiphdbhaokkjjegclchhpkonib" target="_blank" rel="noopener" aria-description="Opens in a new tab">Chrome Web Store</a>; Firefox is coming soon. <strong>Silt Wallet 4.1 is coming before December 19; install it when it’s released</strong> (being built). Silt Wallet 3 can only connect to rpc.siltnetwork.org, so it stops showing balances when that address switches to Silt v2 on December 19. Keys and recovery phrases are not affected. Using Silt Wallet 3? It won’t update itself. Keep your recovery phrase or backup file. You can import it into Silt Wallet 4 now: same address, same balance. Silt Wallet 4 can’t send or stake until Silt v2 starts on December 19, so keep Silt Wallet 3 for sending until then. Guide: <a href="docs/stake-day-1.html">Day 1: stake when Silt v2 goes live</a>.</span></p>
+      <p class="shell"><strong>What changes on December 19</strong><span>Mining ends around December 19 and the next version of Silt starts, where you earn by staking. <b>Miners:</b> update your miner before December 15. <b>Holders:</b> nothing to do, your balance carries over. <b>To stake on day one:</b> keep your recovery phrase safe, install the new Silt Wallet and import your account. <a href="#dec19">Read the steps</a></span></p>
     </div>
 
     <section id="protocol" class="shell chapter" aria-labelledby="work">
       <div class="chapter-intro">
-        <h2 id="work" tabindex="-1">What earns a reward?</h2>
-        <p>Sometimes software can check an answer. Sometimes it takes a person who knows the subject. Subnet workers are called miners, and graders are called validators. The subnet publishes the scoring rules and reward split. Silt records the result and distributes the tokens.</p>
+        <h2 id="work" tabindex="-1">What Silt is</h2>
+        <p>Silt pays for work that a program or a person can check. Each subnet publishes what counts as good work and how rewards are split. The people who do the work are called <strong>miners</strong>, and the people who check it are called <strong>validators</strong>. Silt records the result and pays out the tokens.</p>
       </div>
       <div class="work-examples">
-        <h3>Example subnet designs</h3>
+        <h3>Example subnets</h3>
         <details name="work-example" open>
           <summary>Translate a passage</summary>
           <div class="fold-body">
-            <p>A translator submits a passage. Fluent reviewers check whether it preserves the meaning and tone. The subnet can split the reward between the translator and the reviewers.</p>
+            <p>A translator submits a passage. Fluent reviewers check whether it keeps the meaning and tone. The subnet can split the reward between the translator and the reviewers.</p>
           </div>
         </details>
         <details name="work-example">
           <summary>Check a calculation</summary>
           <div class="fold-body">
-            <p>A worker submits an answer that a program can verify. If the answer passes, the worker can earn the whole reward. This task can run without a human grader.</p>
+            <p>A worker submits an answer that a program can verify. If the answer passes, the worker can earn the whole reward. This task can run without a human checker.</p>
           </div>
         </details>
         <details name="work-example">
@@ -106,14 +105,100 @@
       </div>
     </section>
 
+    <section class="network-band" aria-labelledby="dec19">
+      <div class="shell network-inner">
+        <div class="chapter-intro">
+          <h2 id="dec19" tabindex="-1">What happens around December 19</h2>
+          <p>Until then, Silt is run by people mining with ordinary computer processors. Mining stops after about 100,000 SILT has been mined, around December 19. Right after, the next version of Silt (Silt v2) starts, and everyone keeps their SILT. From then on, new SILT goes to people who stake.</p>
+          <p><small>Mining ends at block 400,000 and the next version starts at block 400,001. The mining software update takes effect at block 300,000, around December 15.</small></p>
+        </div>
+        <div class="network-facts">
+          <details open>
+            <summary>If you mine</summary>
+            <div class="fold-body">
+              <p>Update your miner before December 15. After that, a miner that hasn’t updated stops following the chain. Keep your payout address and your data. <a href="docs/join.html">How to update</a></p>
+            </div>
+          </details>
+          <details open>
+            <summary>If you only hold SILT</summary>
+            <div class="fold-body">
+              <p>Nothing. Your balance and address carry over. If you use Silt Wallet 3, see “Get the wallet” below.</p>
+            </div>
+          </details>
+          <details open>
+            <summary>If you want to stake on day one</summary>
+            <div class="fold-body">
+              <p>1. Before December 19, hold your SILT in an account from Silt Wallet 3 or the command-line tool, and keep its recovery phrase or backup file safe.</p>
+              <p>2. Install the new Silt Wallet and import that account. You get the same address and the same balance.</p>
+              <p>3. Once the next version is live on December 19, stake at least 1 SILT and choose the validator you want to back. Your stake counts from the next daily reward round, so staking on day one earns from the first round.</p>
+              <p><a href="docs/stake-day-1.html">Day 1: stake when Silt v2 goes live</a></p>
+            </div>
+          </details>
+          <details>
+            <summary>How will the next version work?</summary>
+            <div class="fold-body">
+              <p>Validators run the chain. Anyone can stake SILT behind a validator and share in the new SILT it earns. The next version starts with one validator, run by the founder. More join after testing. People who stake can’t lose their SILT to a validator’s mistakes, and can take it back at any time.</p>
+              <p><a href="docs/silt-consensus.html">How Silt v2 works</a> · <a href="docs/roadmap.html">The plan</a> · <a href="docs/governance.html">Who controls Silt?</a></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="wallet" class="shell chapter build-chapter" aria-labelledby="get-wallet">
+      <div class="chapter-intro">
+        <h2 id="get-wallet" tabindex="-1">Get the wallet</h2>
+        <p>The Silt Wallet is a browser extension that holds your SILT. Get it on the <a href="https://chromewebstore.google.com/detail/fcmfhgmiphdbhaokkjjegclchhpkonib" target="_blank" rel="noopener" aria-description="Opens in a new tab">Chrome Web Store</a>. Firefox is coming soon. It can’t send or stake until the next version of Silt starts on December 19, so keep using Silt Wallet 3 for sending until then.</p>
+        <p><strong>Using Silt Wallet 3?</strong> It won’t update itself. Keep your recovery phrase or backup file, then import it into the new wallet: same address, same balance. Wallet 3 can only connect to rpc.siltnetwork.org, so it stops showing balances when that address switches to the next version on December 19. Your keys and recovery phrases are not affected. Silt Wallet 4.1 is coming before December 19; install it when it’s released (being built).</p>
+        <details class="inline-detail">
+          <summary>Two kinds of Silt address</summary>
+          <div class="fold-body">
+            <p>Accounts made with Silt Wallet 4 have an address that starts with <code>silt_</code>. Accounts from before Silt v2 (Silt Wallet 3 or the v1 command-line tool) keep their address that starts with <code>5</code>. Both work the same way: you can send to, receive at, stake and trade from either one.</p>
+          </div>
+        </details>
+        <details class="inline-detail">
+          <summary>Only send to Silt addresses</summary>
+          <div class="fold-body">
+            <p>Some other networks also use addresses that start with <code>5</code>, such as Bittensor, Polkadot and many exchanges. Silt can't use those. SILT sent to one is lost for good, like sending bitcoin to an address on a different network. When you ask someone for their address, ask for their Silt address. If they use Silt Wallet 4, it starts with <code>silt_</code>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="earn" class="shell chapter build-chapter" aria-labelledby="ways-to-earn">
+      <div class="chapter-intro">
+        <h2 id="ways-to-earn" tabindex="-1">Ways to earn</h2>
+        <details class="inline-detail" open>
+          <summary>Mine now</summary>
+          <div class="fold-body">
+            <p>Anyone can run a miner on an ordinary computer processor. A miner here is a computer that adds blocks to the chain. The miner whose block is accepted earns 0.25 SILT, which becomes spendable after 100 more blocks. Mining is the only way to get SILT until the next version starts. It runs on Linux and through Docker. <a href="docs/join.html">Mine SILT</a></p>
+          </div>
+        </details>
+        <details class="inline-detail">
+          <summary>Stake from December 19</summary>
+          <div class="fold-body">
+            <p>Staking means locking up SILT behind a validator you trust, which earns you a share of the new SILT that validator receives. All new SILT goes to the people who run and back the chain. You can take your SILT back at any time. <a href="docs/stake-day-1.html">Day 1 steps</a></p>
+          </div>
+        </details>
+        <details class="inline-detail">
+          <summary>Build a subnet</summary>
+          <div class="fold-body">
+            <p>Choose who can join, how work gets checked, and who earns a share. You can freeze those rules when you register or allow changes between rounds. Silt handles accounts, payouts and trading. You can test the whole loop on your own computer before registration opens on the main network.</p>
+            <p><strong>How does registration work?</strong> Choose an unused token ticker and pay the registration cost in SILT, which is burned. The price starts at 1 SILT. After a registration, the next price is twice what was just paid, then it falls steadily. It is back at the last price paid after 7 days and reaches the 1 SILT floor after at most 14 days. Only one new subnet can be registered across the whole network every 24 hours or so, and an attempt too early fails. The chain shows when the next one is allowed. Both rules are fixed from the start. A registered subnet keeps its place even if it pauses work. <em>Being built.</em></p>
+            <p>Already running a <a href="https://bittensor.com/" target="_blank" rel="noopener" aria-label="Bittensor (opens in a new tab)">Bittensor</a> subnet? Keep your miner tasks and validator scoring logic. <a href="docs/bittensor-pilot.html">Follow the migration guide</a> to connect them to a local Silt network, grade one job and check the payout.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <section class="shell chapter market-chapter" aria-labelledby="markets">
       <div class="chapter-intro">
-        <h2 id="markets" tabindex="-1">What can you do with a subnet token?</h2>
-        <p>Each subnet’s token is called <strong>alpha</strong>. You can hold it, send it to someone, or trade it for <strong>SILT</strong>, the shared chain’s currency. Each alpha has its own order book in Silt’s built-in Alpha Market.</p>
+        <h2 id="markets" tabindex="-1">Trade</h2>
+        <p>Each subnet’s token is called <strong>alpha</strong>. You can hold it, send it to someone, or trade it for <strong>SILT</strong>, the shared currency of the chain. Each alpha has its own list of buy and sell offers (an order book) in Silt’s built-in Alpha Market.</p>
         <details class="inline-detail">
-          <summary>Can I back someone who grades work?</summary>
+          <summary>Can I back someone who checks work?</summary>
           <div class="fold-body">
-            <p>On a subnet that rewards graders, you can stake its alpha with a subnet validator and share in that validator’s earnings after commission. You receive that subnet’s token.</p>
+            <p>On a subnet that rewards validators, you can stake its alpha with a validator and share in that validator’s earnings after commission. You receive that subnet’s token.</p>
           </div>
         </details>
       </div>
@@ -124,70 +209,20 @@
           <div><dt>You sell</dt><dd>10 subnet tokens</dd></div>
           <div class="trade-total"><dt>You receive before fees</dt><dd>1.00 SILT</dd></div>
         </dl>
-        <p>The buyer commits SILT when placing the order. You can sell at that price while enough of the offer remains. With no matching buyer, you can leave a sell order open.</p>
+        <p>The buyer sets aside the SILT when placing the offer. You can sell at that price while enough of the offer remains. With no matching buyer, you can leave a sell offer open.</p>
         <a href="https://localnet.siltapp.io/#trade" target="_blank" rel="noopener" aria-description="Opens in a new tab">Try the trading demo <span aria-hidden="true">↗</span></a>
       </figure>
     </section>
 
-    <section class="network-band" aria-labelledby="network">
-      <div class="shell network-inner">
-        <div class="chapter-intro">
-          <h2 id="network" tabindex="-1">Who earns SILT?</h2>
-          <p>SILT pays the people who secure the shared chain. Today, anyone can run a CPU miner. The miner whose block is accepted earns its reward, which becomes spendable after 100 more blocks.</p>
-          <a class="network-action" href="docs/join.html">Mine SILT <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="network-facts">
-          <dl class="supply">
-            <div><dt>Lifetime SILT supply cap</dt><dd>21 million</dd></div>
-            <div><dt>Initial reward per block</dt><dd>0.25 SILT</dd></div>
-          </dl>
-          <p>The reward halves every 42 million blocks. Silt started at zero supply, with no presale or founder allocation.</p>
-          <details>
-            <summary>What happens after mining?</summary>
-            <div class="fold-body">
-              <p>Block 400,000 is the last mined block, after about 100,000 SILT. From block 400,001, Silt v2 runs on nominated proof of stake, modeled on Polkadot: chain validators produce blocks, anyone can stake SILT behind them, and all new SILT goes to the people securing the network. Nominators can’t be slashed and can unstake anytime.</p>
-              <p>v2 starts with one validator run by the founder; more join after testing. You don’t need to do anything: balances and accounts carry over.</p>
-              <p><a href="docs/silt-consensus.html">How Silt v2 works</a> · <a href="docs/roadmap.html">The plan</a> · <a href="docs/governance.html">Who controls Silt?</a></p>
-            </div>
-          </details>
-          <details>
-            <summary>Two kinds of Silt address</summary>
-            <div class="fold-body">
-              <p>Accounts made with Silt Wallet 4 have an address that starts with <code>silt_</code>. Accounts from before Silt v2 (Silt Wallet 3 or the v1 command-line tool) keep their address that starts with <code>5</code>. Both work the same way: you can send to, receive at, stake and trade from either one.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Only send to Silt addresses</summary>
-            <div class="fold-body">
-              <p>Some other networks also use addresses that start with <code>5</code>, such as Bittensor, Polkadot and many exchanges. Silt can't use those. SILT sent to one is lost for good, like sending bitcoin to an address on a different network. When you ask someone for their address, ask for their Silt address. If they use Silt Wallet 4, it starts with <code>silt_</code>.</p>
-            </div>
-          </details>
-          <details>
-            <summary>How do I stake on day 1?</summary>
-            <div class="fold-body">
-              <p>Before December 19, mine or hold SILT in a Silt v1 account made with siltcli 1.0.0rc5 or Silt Wallet 3.x, and keep its recovery phrase or backup file safe. On launch day, import it into Silt Wallet 4 (same address, same balance), stake at least 1 SILT and nominate the validator. Nominations count from the next 24-hour era, so staking on day 1 earns from era 1.</p>
-              <p><a href="docs/stake-day-1.html">Day 1: stake when Silt v2 goes live</a></p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="shell chapter build-chapter" aria-labelledby="build">
+    <section id="details" class="shell chapter build-chapter" aria-labelledby="more">
       <div class="chapter-intro">
-        <h2 id="build" tabindex="-1">Build a subnet</h2>
-        <p>Choose who can join, how work gets checked, and who earns a share. You can freeze those rules at registration or allow changes between rounds. Silt handles accounts, payouts, and trading. You can test the whole loop on your own computer before mainnet registration opens.</p>
-        <details class="inline-detail">
-          <summary>How does registration work?</summary>
-          <div class="fold-body">
-            <p>Choose an unused token ticker and pay the registration cost in SILT, which is burned. The price starts at 1 SILT. After a registration, the next price is twice what was just paid, then it falls steadily. It is back at the last price paid after 7 days and reaches the 1 SILT floor after at most 14 days. Only one new subnet can be registered across the whole network every 24 hours or so (28,800 blocks), and an attempt too early fails. The chain shows when the next one is allowed. Both rules are fixed from the start. A registered subnet keeps its place even if it pauses work. <em>Being built.</em></p>
-          </div>
-        </details>
-      </div>
-      <div class="migration">
-        <h3 id="pilot">Bring a <a href="https://bittensor.com/" target="_blank" rel="noopener" aria-label="Bittensor (opens in a new tab)">Bittensor</a> subnet to Silt</h3>
-        <p>Keep your miner tasks and validator scoring logic. The tutorial walks you through connecting those workers to a local Silt network, grading one job, and checking the payout.</p>
-        <a class="dark-button" href="docs/bittensor-pilot.html">Follow the migration guide <span aria-hidden="true">→</span></a>
+        <h2 id="more" tabindex="-1">Details</h2>
+        <dl class="supply">
+          <div><dt>Lifetime SILT supply cap</dt><dd>21 million</dd></div>
+          <div><dt>Initial reward per block</dt><dd>0.25 SILT</dd></div>
+        </dl>
+        <p>The reward halves every 42 million blocks. Silt started at zero supply, with no presale or founder allocation.</p>
+        <p><a href="docs/">Documentation</a> · <a href="docs/litepaper.html">Litepaper</a> · <a href="docs/roadmap.html">The plan</a> · <a href="docs/governance.html">Who controls Silt?</a> · <a href="docs/review.html">Readiness</a></p>
       </div>
     </section>
   </main>
