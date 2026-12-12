@@ -442,3 +442,6 @@ main details[open] > summary::after { transform: rotate(0); }
   }
 }
 @keyframes fade-previous-theme { from { opacity: 1; } to { opacity: 0; } }
+
+.chapter-intro .supply { margin: 1.6rem 0 1.2rem; }
+.availability b { color: var(--ink); }
