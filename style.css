@@ -463,3 +463,7 @@ h1, h2, h3, .brand, .supply dd, .shell > h2 { font-family: var(--display); }
 h2 { letter-spacing: -.035em; }
 .columns h3, .brand { letter-spacing: -.03em; }
 .intro h1 { font-size: clamp(3.1rem, 5.6vw, 5.4rem); }
+.availability .shell { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.button-small { padding: .45rem 1rem; font-size: .92rem; margin-inline-start: auto; }
+.hero .actions { flex-wrap: wrap; row-gap: .9rem; }
+.button, .text-link { white-space: nowrap; }
