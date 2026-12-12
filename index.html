@@ -29,7 +29,6 @@
                 <a href="#earn">Ways to earn</a>
                 <a href="#markets">Trade</a>
                 <a href="#details">Details</a>
-                <a href="#mining">Mining</a>
               </div>
               <div class="explore-resources">
                 <p>Resources</p>
@@ -75,7 +74,7 @@
       </div>
     </section>
     <div class="availability">
-      <p class="shell"><strong>What changes on December 19</strong><span>Silt moves from mining to staking. <b>Holders:</b> nothing to do, your balance carries over. <b>To stake on day one:</b> keep your recovery phrase safe, install the new Silt Wallet and import your account. <a href="#dec19">Read the steps</a> <b>Miners:</b> update before December 15 (see <a href="#mining">Mining</a>, below).</span></p>
+      <p class="shell"><strong>What changes on December 19</strong><span>Silt moves from mining to staking, and anyone can take part. <b>Get the wallet</b> and keep your recovery phrase safe. <b>Stake</b> at least 1 SILT behind a validator. <b>Build a subnet</b> or <b>trade</b> its token. <a href="#dec19">Read the steps</a></span></p>
     </div>
 
     <section id="protocol" class="shell chapter" aria-labelledby="work">
@@ -114,18 +113,12 @@
         </div>
         <div class="network-facts">
           <details open>
-            <summary>If you only hold SILT</summary>
-            <div class="fold-body">
-              <p>Nothing. Your balance and address carry over. If you use Silt Wallet 3, see “Get the wallet” below.</p>
-            </div>
-          </details>
-          <details open>
             <summary>If you want to stake on day one</summary>
             <div class="fold-body">
-              <p>1. Before December 19, hold your SILT in an account from Silt Wallet 3 or the command-line tool, and keep its recovery phrase or backup file safe.</p>
-              <p>2. Install the new Silt Wallet and import that account. You get the same address and the same balance.</p>
+              <p>1. Install the new Silt Wallet, create an account and write down its recovery phrase. Keep it private.</p>
+              <p>2. Get some SILT: receive it from a holder, or apply for a small grant once the next version is live.</p>
               <p>3. Once the next version is live on December 19, stake at least 1 SILT and choose the validator you want to back. Your stake counts from the next daily reward round, so staking on day one earns from the first round.</p>
-              <p><a href="docs/stake-day-1.html">Day 1: stake when Silt v2 goes live</a></p>
+              <p><a href="docs/stake-day-1.html">Stake on day one</a></p>
             </div>
           </details>
           <details>
@@ -142,18 +135,17 @@
     <section id="wallet" class="shell chapter build-chapter" aria-labelledby="get-wallet">
       <div class="chapter-intro">
         <h2 id="get-wallet" tabindex="-1">Get the wallet</h2>
-        <p>The Silt Wallet is a browser extension that holds your SILT. Get it on the <a href="https://chromewebstore.google.com/detail/fcmfhgmiphdbhaokkjjegclchhpkonib" target="_blank" rel="noopener" aria-description="Opens in a new tab">Chrome Web Store</a>. Firefox is coming soon. It can’t send or stake until the next version of Silt starts on December 19, so keep using Silt Wallet 3 for sending until then.</p>
-        <p><strong>Using Silt Wallet 3?</strong> It won’t update itself. Keep your recovery phrase or backup file, then import it into the new wallet: same address, same balance. Wallet 3 can only connect to rpc.siltnetwork.org, so it stops showing balances when that address switches to the next version on December 19. Your keys and recovery phrases are not affected. Silt Wallet 4.1 is coming before December 19; install it when it’s released (being built).</p>
+        <p>The Silt Wallet is a browser extension that holds your SILT. The new version works on the test network now and connects to Silt by itself on December 19. It is in Chrome Web Store review and should be released in the next few days (being built). Firefox is coming soon. <a href="docs/browser-wallet.html">Wallet guide</a></p>
         <details class="inline-detail">
           <summary>Two kinds of Silt address</summary>
           <div class="fold-body">
-            <p>Accounts made with Silt Wallet 4 have an address that starts with <code>silt_</code>. Accounts from before Silt v2 (Silt Wallet 3 or the v1 command-line tool) keep their address that starts with <code>5</code>. Both work the same way: you can send to, receive at, stake and trade from either one.</p>
+            <p>Accounts made with the new Silt Wallet have an address that starts with <code>silt_</code>. A few older accounts keep an address that starts with <code>5</code>. Both work the same way: you can send to, receive at, stake and trade from either one.</p>
           </div>
         </details>
         <details class="inline-detail">
           <summary>Only send to Silt addresses</summary>
           <div class="fold-body">
-            <p>Some other networks also use addresses that start with <code>5</code>, such as Bittensor, Polkadot and many exchanges. Silt can't use those. SILT sent to one is lost for good, like sending bitcoin to an address on a different network. When you ask someone for their address, ask for their Silt address. If they use Silt Wallet 4, it starts with <code>silt_</code>.</p>
+            <p>Some other networks also use addresses that start with <code>5</code>, such as Bittensor, Polkadot and many exchanges. Silt can't use those. SILT sent to one is lost for good, like sending bitcoin to an address on a different network. When you ask someone for their address, ask for their Silt address. If they use the new Silt Wallet, it starts with <code>silt_</code>.</p>
           </div>
         </details>
       </div>
@@ -209,21 +201,11 @@
           <div><dt>Lifetime SILT supply cap</dt><dd>21 million</dd></div>
           <div><dt>Initial reward per block</dt><dd>0.25 SILT</dd></div>
         </dl>
-        <p>The reward halves every 42 million blocks. Silt started at zero supply, with no presale or founder allocation.</p>
+        <p>The reward halves every 42 million blocks. Silt started at zero supply, with no presale or founder allocation. Silt began as a mined chain; about 100,000 SILT were mined before staking took over on December 19.</p>
         <p><a href="docs/">Documentation</a> · <a href="docs/litepaper.html">Litepaper</a> · <a href="docs/roadmap.html">The plan</a> · <a href="docs/governance.html">Who controls Silt?</a> · <a href="docs/review.html">Readiness</a></p>
       </div>
     </section>
-
-    <section id="mining" class="shell chapter build-chapter" aria-labelledby="mining-title">
-      <div class="chapter-intro">
-        <h2 id="mining-title" tabindex="-1">Mining (ends around December 19)</h2>
-        <p>Silt started as a mining chain. A miner is a computer that adds blocks to the chain, using an ordinary computer processor. The miner whose block is accepted earns 0.25 SILT, which becomes spendable after 100 more blocks. Mining runs on Linux and through Docker. <a href="docs/join.html">How to mine</a></p>
-        <p><strong>Update before December 15.</strong> A miner that hasn’t updated stops following the chain after that. Keep your payout address and your data. <a href="docs/join.html">How to update</a></p>
-        <p>Mining ends around December 19, after about 100,000 SILT has been mined. Everyone keeps their SILT, and from then on new SILT goes to people who stake.</p>
-        <p><small>Mining ends at block 400,000. The mining software update takes effect at block 300,000, around December 15.</small></p>
-      </div>
-    </section>
   </main>
-  <footer class="shell"><a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="28" height="28" alt="">Silt</a><nav aria-label="Footer navigation"><a href="docs/launch.html">Run a node</a><a href="docs/litepaper.html">Litepaper</a><a href="docs/siltcli.html">Command-line guide</a><a href="docs/review.html">Readiness</a><a href="docs/browser-wallet.html">Wallet</a><a href="https://x.com/siltnetwork" target="_blank" rel="noopener" aria-description="Opens in a new tab">X</a><a href="https://github.com/project-silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a></nav></footer>
+  <footer class="shell"><a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="28" height="28" alt="">Silt</a><nav aria-label="Footer navigation"><a href="docs/launch.html">Run a node</a><a href="docs/archive-v1.html">Archive: Silt v1</a><a href="docs/litepaper.html">Litepaper</a><a href="docs/siltcli.html">Command-line guide</a><a href="docs/review.html">Readiness</a><a href="docs/browser-wallet.html">Wallet</a><a href="https://x.com/siltnetwork" target="_blank" rel="noopener" aria-description="Opens in a new tab">X</a><a href="https://github.com/project-silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a></nav></footer>
 </body>
 </html>
