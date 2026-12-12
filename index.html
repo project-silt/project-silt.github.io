@@ -29,18 +29,19 @@
                 <a href="#earn">Ways to earn</a>
                 <a href="#markets">Trade</a>
                 <a href="#details">Details</a>
+                <a href="#mining">Mining</a>
               </div>
               <div class="explore-resources">
                 <p>Resources</p>
-                <a href="docs/join.html">Mine SILT</a>
-                <a href="docs/">Documentation</a>
+                <a href="#wallet">Wallet</a>
                 <a href="https://siltapp.io/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Siltapp</a>
+                <a href="docs/">Documentation</a>
                 <a href="https://github.com/project-silt/silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a>
               </div>
             </div>
           </div>
         </div>
-        <a href="docs/join.html">Mine SILT</a><a href="docs/">Docs</a><a href="https://siltapp.io/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Siltapp</a><a class="repo" href="https://github.com/project-silt/silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a>
+        <a href="#wallet">Wallet</a><a href="https://siltapp.io/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Siltapp</a><a href="docs/">Docs</a><a class="repo" href="https://github.com/project-silt/silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a>
       </nav>
       <fieldset class="appearance" id="appearance">
         <legend class="sr-only">Appearance</legend>
@@ -74,7 +75,7 @@
       </div>
     </section>
     <div class="availability">
-      <p class="shell"><strong>What changes on December 19</strong><span>Mining ends around December 19 and the next version of Silt starts, where you earn by staking. <b>Miners:</b> update your miner before December 15. <b>Holders:</b> nothing to do, your balance carries over. <b>To stake on day one:</b> keep your recovery phrase safe, install the new Silt Wallet and import your account. <a href="#dec19">Read the steps</a></span></p>
+      <p class="shell"><strong>What changes on December 19</strong><span>Silt moves from mining to staking. <b>Holders:</b> nothing to do, your balance carries over. <b>To stake on day one:</b> keep your recovery phrase safe, install the new Silt Wallet and import your account. <a href="#dec19">Read the steps</a> <b>Miners:</b> update before December 15 (see <a href="#mining">Mining</a>, below).</span></p>
     </div>
 
     <section id="protocol" class="shell chapter" aria-labelledby="work">
@@ -109,16 +110,9 @@
       <div class="shell network-inner">
         <div class="chapter-intro">
           <h2 id="dec19" tabindex="-1">What happens around December 19</h2>
-          <p>Until then, Silt is run by people mining with ordinary computer processors. Mining stops after about 100,000 SILT has been mined, around December 19. Right after, the next version of Silt (Silt v2) starts, and everyone keeps their SILT. From then on, new SILT goes to people who stake.</p>
-          <p><small>Mining ends at block 400,000 and the next version starts at block 400,001. The mining software update takes effect at block 300,000, around December 15.</small></p>
+          <p>Around December 19, Silt moves from mining to staking: the next version of Silt starts, everyone keeps their SILT, and from then on new SILT goes to people who stake.</p>
         </div>
         <div class="network-facts">
-          <details open>
-            <summary>If you mine</summary>
-            <div class="fold-body">
-              <p>Update your miner before December 15. After that, a miner that hasn’t updated stops following the chain. Keep your payout address and your data. <a href="docs/join.html">How to update</a></p>
-            </div>
-          </details>
           <details open>
             <summary>If you only hold SILT</summary>
             <div class="fold-body">
@@ -169,12 +163,6 @@
       <div class="chapter-intro">
         <h2 id="ways-to-earn" tabindex="-1">Ways to earn</h2>
         <details class="inline-detail" open>
-          <summary>Mine now</summary>
-          <div class="fold-body">
-            <p>Anyone can run a miner on an ordinary computer processor. A miner here is a computer that adds blocks to the chain. The miner whose block is accepted earns 0.25 SILT, which becomes spendable after 100 more blocks. Mining is the only way to get SILT until the next version starts. It runs on Linux and through Docker. <a href="docs/join.html">Mine SILT</a></p>
-          </div>
-        </details>
-        <details class="inline-detail">
           <summary>Stake from December 19</summary>
           <div class="fold-body">
             <p>Staking means locking up SILT behind a validator you trust, which earns you a share of the new SILT that validator receives. All new SILT goes to the people who run and back the chain. You can take your SILT back at any time. <a href="docs/stake-day-1.html">Day 1 steps</a></p>
@@ -225,7 +213,17 @@
         <p><a href="docs/">Documentation</a> · <a href="docs/litepaper.html">Litepaper</a> · <a href="docs/roadmap.html">The plan</a> · <a href="docs/governance.html">Who controls Silt?</a> · <a href="docs/review.html">Readiness</a></p>
       </div>
     </section>
+
+    <section id="mining" class="shell chapter build-chapter" aria-labelledby="mining-title">
+      <div class="chapter-intro">
+        <h2 id="mining-title" tabindex="-1">Mining (ends around December 19)</h2>
+        <p>Silt started as a mining chain. A miner is a computer that adds blocks to the chain, using an ordinary computer processor. The miner whose block is accepted earns 0.25 SILT, which becomes spendable after 100 more blocks. Mining runs on Linux and through Docker. <a href="docs/join.html">How to mine</a></p>
+        <p><strong>Update before December 15.</strong> A miner that hasn’t updated stops following the chain after that. Keep your payout address and your data. <a href="docs/join.html">How to update</a></p>
+        <p>Mining ends around December 19, after about 100,000 SILT has been mined. Everyone keeps their SILT, and from then on new SILT goes to people who stake.</p>
+        <p><small>Mining ends at block 400,000. The mining software update takes effect at block 300,000, around December 15.</small></p>
+      </div>
+    </section>
   </main>
-  <footer class="shell"><a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="28" height="28" alt="">Silt</a><nav aria-label="Footer navigation"><a href="docs/join.html">Run a node</a><a href="docs/litepaper.html">Litepaper</a><a href="docs/siltcli.html">Command-line guide</a><a href="docs/review.html">Readiness</a><a href="docs/browser-wallet.html">Wallet</a><a href="https://x.com/siltnetwork" target="_blank" rel="noopener" aria-description="Opens in a new tab">X</a><a href="https://github.com/project-silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a></nav></footer>
+  <footer class="shell"><a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="28" height="28" alt="">Silt</a><nav aria-label="Footer navigation"><a href="docs/launch.html">Run a node</a><a href="docs/litepaper.html">Litepaper</a><a href="docs/siltcli.html">Command-line guide</a><a href="docs/review.html">Readiness</a><a href="docs/browser-wallet.html">Wallet</a><a href="https://x.com/siltnetwork" target="_blank" rel="noopener" aria-description="Opens in a new tab">X</a><a href="https://github.com/project-silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a></nav></footer>
 </body>
 </html>
