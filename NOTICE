@@ -4,3 +4,7 @@ Copyright 2026 Silt contributors
 The original website and Silt brand artwork are distributed under the Apache
 License, Version 2.0. Copies of the chain and wallet notices applicable to the
 handbook are included in docs/ and linked from docs/notices.html.
+
+Fonts (self-hosted in assets/fonts/, SIL Open Font License 1.1; licence texts alongside):
+- Bricolage Grotesque (assets/fonts/bricolage-grotesque-OFL.txt)
+- Figtree (assets/fonts/figtree-OFL.txt)
