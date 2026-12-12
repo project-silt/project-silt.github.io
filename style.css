@@ -467,3 +467,22 @@ h2 { letter-spacing: -.035em; }
 .button-small { padding: .45rem 1rem; font-size: .92rem; margin-inline-start: auto; }
 .hero .actions { flex-wrap: wrap; row-gap: .9rem; }
 .button, .text-link { white-space: nowrap; }
+
+/* Product pictures in the hero (audit #14) */
+.product { position: absolute; z-index: 1; margin: 0; top: 50%; transform: translateY(-50%); inset-inline-end: max(2rem, calc((100% - 78rem) / 2)); width: min(48%, 42rem); aspect-ratio: 1100 / 700; }
+.product img { position: absolute; display: block; height: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(8, 6, 30, .45); background: #151233; }
+.product-app { top: 0; inset-inline-end: 0; width: 86%; }
+.product-wallet { bottom: 0; inset-inline-start: 0; width: 60%; }
+@media (max-width: 1100px) { .product { width: min(42%, 30rem); } }
+@media (max-width: 800px) {
+  .hero .art { display: none; }
+  .product { position: relative; transform: none; inset: auto; width: 100%; margin: 0 0 2rem; aspect-ratio: 1100 / 760; }
+}
+
+/* Short sections: heading left, content right (audit L-03) */
+@media (min-width: 721px) {
+  .build-chapter .chapter-intro { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: start; }
+  .build-chapter .chapter-intro > h2 { grid-column: 1; grid-row: 1 / span 12; }
+  .build-chapter .chapter-intro > :not(h2) { grid-column: 2; }
+  .build-chapter .chapter-intro > p:first-of-type { margin-top: 0; }
+}
