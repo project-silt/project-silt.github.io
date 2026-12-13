@@ -1,0 +1,54 @@
+/* Silt landing: artwork sizing and scroll motion, CSS only (no JavaScript).
+   Still and complete wherever scroll-driven animation is missing or motion is reduced.
+   Colours are the site's own variables; the strata palette is baked into the SVGs. */
+/* these replace the placeholder stack rules in style.css */
+.h-how .stack{aspect-ratio:400/430;width:min(100%,27rem)}
+.h-how .stack svg{position:static;display:block;width:100%;height:100%}
+.hero .art>svg{display:block;width:100%;height:100%}
+.step::before{grid-column:1;grid-row:1;justify-self:end;align-self:start;z-index:1;width:1.5rem;height:1.5rem;font-size:.85rem;margin:2.4rem -.35rem 0 0;box-shadow:0 0 0 3px var(--paper)}
+.step{grid-template-columns:3.5rem 1fr;gap:1.25rem;min-height:16rem}
+.step:last-child{min-height:11rem}
+.step .step-icon{display:block;grid-column:1;grid-row:1}
+.step-icon,.item-icon{display:block;width:3.5rem;height:3.5rem}
+.step-icon>img,.item-icon>img{display:block;width:100%;height:100%}
+
+@media (max-width:800px){
+  .h-how .stack{position:sticky;top:0;z-index:2;aspect-ratio:auto;width:100%;height:13rem;padding-block:.5rem;margin-inline:auto;background:var(--paper)}
+}
+/* belongs in style.css: the two-row phone header is 159px tall, so let it scroll away */
+@media (max-width:800px){.mast{position:static}}
+@media (max-height:520px){.h-how .stack{position:static}}
+
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()) and (timeline-scope:--a){
+    /* Hero: layers drift opposite ways and settle onto each other as the page scrolls.
+       "translate" is for scroll, "transform" for the one settle on load, so they add up. */
+    [data-hero-art] [data-layer]{
+      animation:silt-settle 1.2s cubic-bezier(.22,.74,.22,1) backwards var(--delay,0ms),silt-drift linear both;
+      animation-timeline:auto,scroll(root);
+      animation-range:normal,0 90vh}
+    [data-layer="sun"]{--y:170px;--from:90px}
+    [data-layer="1"]{--x:34px;--y:96px;--from:-66px;--delay:360ms}
+    [data-layer="2"]{--x:-42px;--y:80px;--from:-58px;--delay:300ms}
+    [data-layer="3"]{--x:50px;--y:64px;--from:-50px;--delay:240ms}
+    [data-layer="4"]{--x:-58px;--y:48px;--from:-42px;--delay:180ms}
+    [data-layer="5"]{--x:66px;--y:32px;--from:-34px;--delay:120ms}
+    [data-layer="6"]{--x:-74px;--y:16px;--from:-26px;--delay:60ms}
+    [data-layer="7"]{--x:82px;--y:0px;--from:-18px}
+    @keyframes silt-drift{to{translate:var(--x,0px) var(--y,0px)}}
+    @keyframes silt-settle{from{transform:translateY(var(--from));opacity:0}}
+
+    /* How it works: the first layer is there; each later step lays the next one down.
+       One rule per layer, so nothing else resets its timeline. */
+    .h-how{timeline-scope:--step2,--step3,--step4}
+    .h-how [data-step="2"]{view-timeline:--step2 block}
+    .h-how [data-step="3"]{view-timeline:--step3 block}
+    .h-how [data-step="4"]{view-timeline:--step4 block}
+    .h-how [data-stack-layer="2"]{animation:silt-lay linear both;animation-timeline:--step2;animation-range:entry 40% cover 46%}
+    .h-how [data-stack-layer="3"]{animation:silt-lay linear both;animation-timeline:--step3;animation-range:entry 40% cover 46%}
+    .h-how [data-stack-layer="4"]{animation:silt-lay linear both;animation-timeline:--step4;animation-range:entry 40% cover 46%}
+    .h-how [data-stack-sun]{animation:silt-sunrise linear both;animation-timeline:--step4;animation-range:entry 40% cover 46%}
+    @keyframes silt-lay{from{opacity:0;transform:translateY(-70px)}25%{opacity:1}}
+    @keyframes silt-sunrise{from{opacity:0;transform:translateY(90px)}25%{opacity:1}}
+  }
+}
