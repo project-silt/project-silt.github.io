@@ -52,3 +52,30 @@
     @keyframes silt-sunrise{from{opacity:0;transform:translateY(90px)}25%{opacity:1}}
   }
 }
+
+/* Scroll reveals, example loops, why flow, gentle parallax. Same guards as above:
+   CSS only, still without support or under reduced motion. */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  ::view-transition-group(site-header){animation-duration:0s}
+  ::view-transition-old(root){animation:160ms ease-out both silt-fade-out}
+  ::view-transition-new(root){animation:260ms ease-out both silt-fade-in}
+  @keyframes silt-fade-out{to{opacity:0}}
+  @keyframes silt-fade-in{from{opacity:0;transform:translateY(8px)}}
+  @supports (animation-timeline:view()){
+    .h-section>h2,.h-body,.audience,.start-panel,.path,.gs-sub,.ex h3,.next-wrap{
+      animation:silt-rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @keyframes silt-rise{from{opacity:0;transform:translateY(28px)}}
+    .why-flow .why-item{animation:silt-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .why-flow::after{transform:scaleY(0);animation:silt-grow linear both;animation-timeline:view();animation-range:entry 30% cover 62%}
+    @keyframes silt-grow{to{transform:scaleY(1)}}
+    .ex{view-timeline:--ex block}
+    .loop li{animation:silt-rise linear both;animation-timeline:--ex}
+    .loop li:nth-child(1){animation-range:entry 10% entry 50%}
+    .loop li:nth-child(2){animation-range:entry 30% entry 70%}
+    .loop li:nth-child(3){animation-range:entry 50% entry 90%}
+    .loop-note{animation:silt-rise linear both;animation-timeline:--ex;animation-range:entry 70% cover 10%}
+    .audience .item-icon{animation:silt-float linear both;animation-timeline:view()}
+    @keyframes silt-float{from{translate:0 14px}to{translate:0 -14px}}
+  }
+}
