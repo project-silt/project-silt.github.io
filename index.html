@@ -4,54 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Silt — A universal incentive layer</title>
-  <meta name="description" content="Silt is a blockchain for rewarding any kind of task. Explore subnets, SILT, and the native Alpha Market.">
+  <title>Silt: a universal incentive layer</title>
+  <meta name="description" content="Silt is an open network that pays people for useful work: any kind of work that can be checked.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:title" content="Silt: a universal incentive layer">
-  <meta property="og:description" content="Silt is a blockchain for rewarding any kind of task. Explore subnets, SILT, and the native Alpha Market.">
+  <meta property="og:description" content="Silt is an open network that pays people for useful work: any kind of work that can be checked.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://siltnetwork.org/">
   <meta property="og:image" content="https://siltnetwork.org/assets/social-preview-1200x630.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://siltnetwork.org/assets/social-preview-1200x630.png">
   <script src="docs/theme.js?v=3"></script>
-  <script defer src="homepage.js?v=1"></script>
-  <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="assets/motion.css?v=1">
+  <script defer src="assets/motion.js?v=1"></script>
+  <link rel="stylesheet" href="assets/motion.css?v=1">
+  <script defer src="assets/motion.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="shell bar">
       <a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="37" height="37" alt="">Silt</a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <button class="explore-toggle" aria-expanded="false" aria-controls="explore-panel" hidden>Explore <span aria-hidden="true"></span></button>
-        <div id="explore-panel" class="explore-panel" hidden inert>
-          <div class="panel-clip">
-            <div class="shell explore-links">
-              <div class="explore-sections">
-                <p>On this page</p>
-                <a href="#work">What Silt is</a>
-                <a href="#wallet">Get the wallet</a>
-                <a href="#earn">Ways to earn</a>
-                <a href="#markets">Trade</a>
-                <a href="#details">Details</a>
-              </div>
-              <div class="explore-resources">
-                <p>Resources</p>
-                <a href="#wallet">Wallet</a>
-                <a href="https://siltapp.io/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Siltapp</a>
-                <a href="docs/">Documentation</a>
-                <a href="https://github.com/project-silt/silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <a href="#wallet">Wallet</a><a href="https://siltapp.io/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Siltapp</a><a href="docs/">Docs</a><a class="repo" href="https://github.com/project-silt/silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a>
-      </nav>
+      <nav class="main-nav" aria-label="Main navigation"><a href="./" aria-current="page">Introduction</a><a href="getting-started.html">Getting started</a><a href="getting-started.html#wallet">Wallet</a><a href="https://siltapp.io/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Siltapp</a><a href="docs/">Docs</a><a class="repo" href="https://github.com/project-silt/silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a></nav>
       <fieldset class="appearance" id="appearance">
         <legend class="sr-only">Appearance</legend>
         <label class="theme-option" title="Light">
@@ -69,121 +48,87 @@
       </fieldset>
     </div>
   </header>
-  <div class="nav-shade" aria-hidden="true"></div>
   <main id="main">
     <section class="hero" aria-labelledby="intro">
       <div class="shell hero-layout">
         <div class="intro">
           <h1 id="intro">A universal<br>incentive layer<span>.</span></h1>
-          <p>Silt is a public blockchain that pays people, in digital tokens, for useful work. Anyone can start a <strong>subnet</strong>: a small network that sets a task and rewards the people who do it with its own token.</p>
-          <div class="actions"><a class="button" href="https://chromewebstore.google.com/detail/fcmfhgmiphdbhaokkjjegclchhpkonib" target="_blank" rel="noopener" aria-description="Opens in a new tab">Add to Chrome <span aria-hidden="true">↗</span></a><a class="text-link" href="#earn">Ways to earn <span aria-hidden="true">↓</span></a><a class="text-link" href="docs/roadmap.html">The plan <span aria-hidden="true">→</span></a></div>
+          <p>Silt is an open network that pays people for useful work: any kind of work that can be checked.</p>
+          <div class="actions"><a class="button" href="getting-started.html">Get started with Silt</a><a class="text-link" href="#what-is-silt">What is Silt? <span aria-hidden="true">↓</span></a></div>
         </div>
-        <div class="art" aria-hidden="true">
+        <div class="art" data-hero-art aria-hidden="true">
           <img class="art-dark" src="assets/art/estuary-hero-dark.svg" width="760" height="560" alt="" fetchpriority="high"><img class="art-light" src="assets/art/estuary-hero-light.svg" width="760" height="560" alt="">
         </div>
       </div>
     </section>
-    <div class="availability">
-      <p class="shell"><strong>Silt v2 launches December 19.</strong><span>Until then, try everything on the testnet.</span><a class="button button-small" href="https://testnet.siltapp.io" target="_blank" rel="noopener" aria-description="Opens in a new tab">Try it on testnet <span aria-hidden="true">↗</span></a></p>
-    </div>
 
-    <section id="protocol" class="shell chapter" aria-labelledby="work">
-      <div class="chapter-intro">
-        <h2 id="work" tabindex="-1">What Silt is</h2>
-        <p>Silt pays for work that a program or a person can check. Each subnet publishes what counts as good work and how rewards are split. The people who do the work are called <strong>miners</strong>, and the people who check it are called <strong>validators</strong>. Silt records the result and pays out the tokens.</p>
-      </div>
-      <div class="work-examples">
-        <h3>Example subnets</h3>
-        <details name="work-example" open>
-          <summary>Translate a passage</summary>
-          <div class="fold-body">
-            <p>A translator submits a passage. Fluent reviewers check whether it keeps the meaning and tone. The subnet can split the reward between the translator and the reviewers.</p>
-          </div>
-        </details>
-        <details name="work-example">
-          <summary>Check a calculation</summary>
-          <div class="fold-body">
-            <p>A worker submits an answer that a program can verify. If the answer passes, the worker can earn the whole reward. This task can run without a human checker.</p>
-          </div>
-        </details>
-        <details name="work-example">
-          <summary>Reproduce an experiment</summary>
-          <div class="fold-body">
-            <p>A research group could reward a team for following a published method and sharing its measurements. A carefully documented failure to reproduce the result could earn just as much as a successful replication.</p>
-          </div>
-        </details>
+    <section id="what-is-silt" class="shell h-section h-split" aria-labelledby="what-h">
+      <h2 id="what-h" tabindex="-1">What Silt is</h2>
+      <div class="h-body">
+        <p class="lead">Silt is a public network that pays people for useful work. Anyone can start a <strong>subnet</strong>: a small network with its own task, its own rules and its own token.</p>
+        <p>People who do the task earn that token. People who check the work earn a share too. Silt keeps the record, makes the payouts and runs a market where each subnet’s token can be traded for <strong>SILT</strong>, the network’s shared currency.</p>
+        <p>The work can be anything a program or a person can check: a translation, a correct calculation, a reproduced experiment.</p>
       </div>
     </section>
 
-    <section id="wallet" class="shell chapter build-chapter" aria-labelledby="get-wallet">
-      <div class="chapter-intro">
-        <h2 id="get-wallet" tabindex="-1">Get the wallet</h2>
-        <p>The Silt Wallet is a browser extension that holds your SILT and lets you stake, trade and send. <a href="https://chromewebstore.google.com/detail/fcmfhgmiphdbhaokkjjegclchhpkonib" target="_blank" rel="noopener" aria-label="Add to Chrome on the Chrome Web Store (opens in a new tab)">Add it to Chrome</a> from the Chrome Web Store. Firefox soon. <a href="docs/browser-wallet.html">Wallet guide</a></p>
-        <details class="inline-detail">
-          <summary>Only send to Silt addresses</summary>
-          <div class="fold-body">
-            <p>Some other networks also use addresses that start with <code>5</code>, such as Bittensor, Polkadot and many exchanges. Silt can't use those. SILT sent to one is lost for good, like sending bitcoin to an address on a different network. When you ask someone for their address, ask for their Silt address. Addresses from the Silt Wallet start with <code>silt_</code>.</p>
-          </div>
-        </details>
+    <section id="how" class="shell h-how" aria-labelledby="how-h" data-stack>
+      <div class="h-how-head"><h2 id="how-h" tabindex="-1">How it works</h2><p>Four steps, from an idea to a payout.</p></div>
+      <div class="h-how-grid">
+        <div class="stack" data-stack aria-hidden="true"><svg data-stack-layer="1" viewBox="0 0 400 150" preserveAspectRatio="none"><path d="M0 22 C60 6 110 36 200 20 S340 4 400 18 V150 H0Z"/><text x="30" y="128">1</text></svg><svg data-stack-layer="2" viewBox="0 0 400 150" preserveAspectRatio="none"><path d="M0 22 C60 6 110 36 200 20 S340 4 400 18 V150 H0Z"/><text x="30" y="128">2</text></svg><svg data-stack-layer="3" viewBox="0 0 400 150" preserveAspectRatio="none"><path d="M0 22 C60 6 110 36 200 20 S340 4 400 18 V150 H0Z"/><text x="30" y="128">3</text></svg><svg data-stack-layer="4" viewBox="0 0 400 150" preserveAspectRatio="none"><path d="M0 22 C60 6 110 36 200 20 S340 4 400 18 V150 H0Z"/><text x="30" y="128">4</text></svg></div>
+        <ol class="steps">
+          <li class="step" data-step="1"><span class="step-icon" aria-hidden="true"></span><div><h3>Someone starts a subnet</h3><p>They describe the task, how good work is judged and how rewards are shared. Starting a subnet costs SILT, which is burned.</p></div></li>
+          <li class="step" data-step="2"><span class="step-icon" aria-hidden="true"></span><div><h3>People do the work</h3><p>Anyone who meets the subnet’s rules can take part and submit work.</p></div></li>
+          <li class="step" data-step="3"><span class="step-icon" aria-hidden="true"></span><div><h3>Others check it</h3><p>People called validators score the work under the subnet’s rules.</p></div></li>
+          <li class="step" data-step="4"><span class="step-icon" aria-hidden="true"></span><div><h3>Silt pays</h3><p>Rewards arrive in the subnet’s own token, recorded on the network where anyone can verify them.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <section id="earn" class="shell chapter build-chapter" aria-labelledby="ways-to-earn">
-      <div class="chapter-intro">
-        <h2 id="ways-to-earn" tabindex="-1">Ways to earn</h2>
-        <details class="inline-detail" open>
-          <summary>Stake</summary>
-          <div class="fold-body">
-            <p>Staking means locking up SILT behind a validator you trust, which earns you a share of the new SILT that validator receives. All new SILT goes to the people who run and back the chain. You can take your SILT back at any time. <a href="docs/stake-day-1.html">How to stake</a></p>
-          </div>
-        </details>
-        <details class="inline-detail">
-          <summary>Build a subnet</summary>
-          <div class="fold-body">
-            <p>Choose who can join, how work gets checked, and who earns a share. You can freeze those rules when you register or allow changes between rounds. Silt handles accounts, payouts and trading. You can test the whole loop on your own computer before registration opens on the main network.</p>
-            <p><strong>How does registration work?</strong> Choose an unused token ticker and pay the registration cost in SILT, which is burned. The price starts at 1 SILT. After a registration, the next price is twice what was just paid, then it falls steadily. It is back at the last price paid after 7 days and reaches the 1 SILT floor after at most 14 days. Only one new subnet can be registered across the whole network every 24 hours or so, and an attempt too early fails. The chain shows when the next one is allowed. Both rules are fixed from the start. A registered subnet keeps its place even if it pauses work. <em>Being built.</em></p>
-            <p>Already running a <a href="https://bittensor.com/" target="_blank" rel="noopener" aria-label="Bittensor (opens in a new tab)">Bittensor</a> subnet? Keep your miner tasks and validator scoring logic. <a href="docs/bittensor-pilot.html">Follow the migration guide</a> to connect them to a local Silt network, grade one job and check the payout.</p>
-          </div>
-        </details>
-        <p class="footnote"><small>Silt began as a mined chain; about 100,000 SILT were mined before staking takes over on December 19, 2026.</small></p>
+    <section id="examples" class="shell h-section" aria-labelledby="ex-h">
+      <h2 id="ex-h" tabindex="-1">Examples</h2>
+      <div class="card-grid">
+        <article class="card"><h3>Translate a passage</h3><p>A translator submits a passage. Fluent reviewers check that it keeps the meaning and tone. The subnet splits the reward between the translator and the reviewers.</p></article>
+        <article class="card"><h3>Check a calculation</h3><p>A worker submits an answer that a program can verify. If it passes, the worker earns the reward. No human checker is needed.</p></article>
+        <article class="card"><h3>Reproduce an experiment</h3><p>A research group rewards a team for following a published method and sharing its measurements. A well-documented failure to reproduce a result can earn as much as a success.</p></article>
       </div>
     </section>
 
-    <section class="shell chapter market-chapter" aria-labelledby="markets">
-      <div class="chapter-intro">
-        <h2 id="markets" tabindex="-1">Trade</h2>
-        <p>Each subnet’s token is called <strong>alpha</strong>. You can hold it, send it to someone, or trade it for <strong>SILT</strong>, the shared currency of the chain. Each alpha has its own list of buy and sell offers (an order book) in Silt’s built-in Alpha Market.</p>
-        <details class="inline-detail">
-          <summary>Can I back someone who checks work?</summary>
-          <div class="fold-body">
-            <p>On a subnet that rewards validators, you can stake its alpha with a validator and share in that validator’s earnings after commission. You receive that subnet’s token.</p>
-          </div>
-        </details>
+    <section id="why" class="shell h-section" aria-labelledby="why-h">
+      <h2 id="why-h" tabindex="-1">Why Silt</h2>
+      <div class="why-grid">
+        <article class="why-item"><span class="item-icon" aria-hidden="true"></span><h3>Open to anyone</h3><p>Anyone can start a subnet or take part in one. No one has to approve you.</p></article>
+        <article class="why-item"><span class="item-icon" aria-hidden="true"></span><h3>Rules in the open</h3><p>Each subnet publishes what counts as good work and how rewards are split, so you can read the rules before you start.</p></article>
+        <article class="why-item"><span class="item-icon" aria-hidden="true"></span><h3>A market for every subnet</h3><p>Each subnet’s token trades against SILT on an order book built into the network. There are no liquidity pools.</p></article>
+        <article class="why-item"><span class="item-icon" aria-hidden="true"></span><h3>Built for the quantum era</h3><p>Accounts use post-quantum signatures, a kind of digital signature designed to stay safe even against future quantum computers.</p></article>
       </div>
-      <figure class="trade-example">
-        <figcaption>A trade on the order book</figcaption>
-        <dl>
-          <div><dt>Example buyer’s offer</dt><dd>0.10 SILT per token</dd></div>
-          <div><dt>You sell</dt><dd>10 subnet tokens</dd></div>
-          <div class="trade-total"><dt>You receive before fees</dt><dd>1.00 SILT</dd></div>
-        </dl>
-        <p>The buyer sets aside the SILT when placing the offer. You can sell at that price while enough of the offer remains. With no matching buyer, you can leave a sell offer open.</p>
-        <a href="https://localnet.siltapp.io/#trade" target="_blank" rel="noopener" aria-description="Opens in a new tab">Try the trading demo <span aria-hidden="true">↗</span></a>
-      </figure>
     </section>
 
-    <section id="details" class="shell chapter build-chapter" aria-labelledby="more">
-      <div class="chapter-intro">
-        <h2 id="more" tabindex="-1">Details</h2>
-        <dl class="supply">
-          <div><dt>Lifetime SILT supply cap</dt><dd>21 million</dd></div>
-          <div><dt>Initial reward per block</dt><dd>0.25 SILT</dd></div>
-        </dl>
-        <p>The reward halves every 42 million blocks.</p>
-        <p><a href="docs/">Documentation</a> · <a href="docs/litepaper.html">Litepaper</a> · <a href="docs/roadmap.html">The plan</a> · <a href="docs/governance.html">Who controls Silt?</a> · <a href="docs/review.html">Readiness</a></p>
+    <section id="who" class="shell h-section" aria-labelledby="who-h">
+      <h2 id="who-h" tabindex="-1">Who it’s for</h2>
+      <div class="card-grid">
+        <article class="audience"><span class="item-icon" aria-hidden="true"></span><h3>People</h3><p>Hold, send and trade SILT and subnet tokens, and help run the network by staking.</p><a href="getting-started.html#wallet">Learn more<span class="sr-only"> about Silt for people</span> <span aria-hidden="true">→</span></a></article>
+        <article class="audience"><span class="item-icon" aria-hidden="true"></span><h3>Builders</h3><p>Start a subnet for a task you care about, set its rules and reward the people who do the work.</p><a href="docs/subnet-guide.html">Learn more<span class="sr-only"> about Silt for builders</span> <span aria-hidden="true">→</span></a></article>
+        <article class="audience"><span class="item-icon" aria-hidden="true"></span><h3>Developers</h3><p>Connect applications to Silt with its documented interfaces, or bring an existing Bittensor subnet.</p><a href="docs/developers.html">Learn more<span class="sr-only"> about Silt for developers</span> <span aria-hidden="true">→</span></a></article>
       </div>
+    </section>
+
+    <section id="start" class="shell h-start" aria-labelledby="start-h">
+      <div class="start-panel">
+        <h2 id="start-h" tabindex="-1">Get started</h2>
+        <p>Learn more, try the testnet, get Silt Wallet, start a subnet or run a validator. Pick the path that fits you.</p>
+        <div class="actions"><a class="button" href="getting-started.html">Get started with Silt</a><a class="text-link" href="docs/">Read the documentation <span aria-hidden="true">→</span></a></div>
+      </div>
+      <p class="footnote"><small>Staking secures the network and earns SILT (<a href="docs/stake-day-1.html">how to stake</a>). Silt began as a mined chain; about 100,000 SILT were mined before staking took over.</small></p>
     </section>
   </main>
-  <footer class="shell"><a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="28" height="28" alt="">Silt</a><nav aria-label="Footer navigation"><a href="docs/launch.html">Run a node</a><a href="docs/archive-v1.html">Archive: Silt v1</a><a href="docs/litepaper.html">Litepaper</a><a href="docs/stake-day-1.html">Stake</a><a href="docs/review.html">Readiness</a><a href="docs/browser-wallet.html">Wallet</a><a href="https://x.com/siltnetwork" target="_blank" rel="noopener" aria-description="Opens in a new tab">X</a><a href="https://github.com/project-silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a></nav></footer>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand"><a class="brand" href="./" aria-label="Silt home"><img src="assets/silt.svg" width="28" height="28" alt="">Silt</a><p>An open network that pays people for useful work.</p></div>
+      <nav aria-label="Introduction"><h2>Introduction</h2><a href="./#what-is-silt">What Silt is</a><a href="./#how">How it works</a><a href="./#examples">Examples</a><a href="./#why">Why Silt</a><a href="./#who">Who it's for</a></nav>
+      <nav aria-label="Resources"><h2>Resources</h2><a href="docs/">Documentation</a><a href="docs/litepaper.html">Litepaper</a><a href="docs/roadmap.html">The plan</a><a href="docs/security.html">Security</a><a href="docs/governance.html">Who controls Silt?</a></nav>
+      <nav aria-label="Participate"><h2>Participate</h2><a href="getting-started.html">Get started</a><a href="getting-started.html#wallet">Silt Wallet</a><a href="docs/subnet-guide.html">Start a subnet</a><a href="docs/launch.html">Run a validator</a><a href="docs/stake-day-1.html">Stake SILT</a></nav>
+      <nav aria-label="Other"><h2>Other</h2><a href="https://siltapp.io/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Siltapp</a><a href="https://github.com/project-silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a><a href="https://x.com/siltnetwork" target="_blank" rel="noopener" aria-description="Opens in a new tab">X</a><a href="docs/archive-v1.html">Archive</a><a href="docs/notices.html">Licenses and notices</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
