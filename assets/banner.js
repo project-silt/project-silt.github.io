@@ -1,5 +1,5 @@
 /* Mining countdown banner. Reads the chain height and recent block times from the public RPC.
-   Shows nothing if the RPC can't be read. */
+   Until the live numbers load, or if they can't be read, it shows a fixed line. */
 (function () {
   "use strict";
   var RPC = "https://rpc.siltnetwork.org/";
@@ -68,9 +68,12 @@
     return day("America/Chicago") + " Chicago / " + utc + " UTC";
   }
   function render(s) {
-    if (!isFinite(s.height) || s.height < 0) return;
     var html;
-    if (s.genesis !== OLD_GENESIS) {
+    if (s.fallback) {
+      html = "Mining is open until block 400,000 (around Dec 19). <a href=\"" + PAGE + "\">Mine SILT →</a>";
+    } else if (!isFinite(s.height) || s.height < 0) {
+      return;
+    } else if (s.genesis !== OLD_GENESIS) {
       html = "Staking is live. <a href=\"" + STAKE + "\">Stake SILT →</a>";
     } else if (s.height >= LAST_MINED) {
       html = "Mining has ended. Staking starts shortly. <a href=\"" + STAKE + "\">Stake on day one →</a>";
@@ -87,11 +90,18 @@
     }
     el.innerHTML = html;
   }
+  // Shown at once, before the chain has been read, and kept if the chain can't be read.
+  // It is dropped after the planned switch time so it can never outlive the mining period.
+  function renderStatic() {
+    if (Date.now() > Date.UTC(2026, 11, 20, 12, 0)) return;
+    render({ height: NaN, genesis: OLD_GENESIS, fallback: true });
+  }
   function tick() { if (document.hidden) return; read().then(render).catch(function () { /* leave the page as it is */ }); }
   function start() {
     var css = document.createElement("style");
     css.textContent = ".silt-banner{background:var(--raised,#2A255A);color:var(--ink,#F6F2FF);border-bottom:1px solid var(--line,#3D3775);font:500 .92rem/1.45 Figtree,system-ui,sans-serif;padding:.55rem 1rem;text-align:center}.silt-banner a{color:var(--accent,#FFB27A);font-weight:650;white-space:nowrap}.silt-banner strong{font-weight:700}";
     document.head.appendChild(css);
+    renderStatic();
     tick();
     setInterval(tick, 300000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
