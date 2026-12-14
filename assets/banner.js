@@ -69,8 +69,10 @@
   }
   function render(s) {
     var html;
-    if (s.fallback) {
+    if (s.fallback === "open") {
       html = "Mining is open until block 400,000 (around Dec 19). <a href=\"" + PAGE + "\">Mine SILT →</a>";
+    } else if (s.fallback === "ends") {
+      html = "Mining ends at block 400,000, around Dec 19. <a href=\"" + SILTAPP + "\">See the latest on Siltapp →</a>";
     } else if (!isFinite(s.height) || s.height < 0) {
       return;
     } else if (s.genesis !== OLD_GENESIS) {
@@ -89,14 +91,22 @@
       document.body.insertBefore(el, document.body.firstChild);
     }
     el.innerHTML = html;
+    if (!s.fallback) live = true;
   }
-  // Shown at once, before the chain has been read, and kept if the chain can't be read.
-  // It is dropped after the planned switch time so it can never outlive the mining period.
+  // Fixed lines, used until live numbers have been shown and whenever the chain can't be read.
+  // Mining may end from about 07:00 UTC on Dec 19, so "open" is shown only until 06:00 UTC that day.
+  // After that the line is true either way, and it is dropped on Dec 21. Checked every minute, so
+  // an open tab changes too. Once live numbers have been shown, the fixed lines never come back.
+  var OPEN_UNTIL = Date.UTC(2026, 11, 19, 6, 0), DROP_AT = Date.UTC(2026, 11, 21, 0, 0);
+  var SILTAPP = "https://siltapp.io/#explorer";
+  var live = false;
   function renderStatic() {
-    if (Date.now() > Date.UTC(2026, 11, 20, 12, 0)) return;
-    render({ height: NaN, genesis: OLD_GENESIS, fallback: true });
+    if (live) return;
+    var now = Date.now();
+    if (now >= DROP_AT) { if (el) { el.remove(); el = null; } return; }
+    render({ fallback: now < OPEN_UNTIL ? "open" : "ends" });
   }
-  function tick() { if (document.hidden) return; read().then(render).catch(function () { /* leave the page as it is */ }); }
+  function tick() { if (document.hidden) return; read().then(render).catch(renderStatic); }
   function start() {
     var css = document.createElement("style");
     css.textContent = ".silt-banner{background:var(--raised,#2A255A);color:var(--ink,#F6F2FF);border-bottom:1px solid var(--line,#3D3775);font:500 .92rem/1.45 Figtree,system-ui,sans-serif;padding:.55rem 1rem;text-align:center}.silt-banner a{color:var(--accent,#FFB27A);font-weight:650;white-space:nowrap}.silt-banner strong{font-weight:700}";
@@ -104,6 +114,7 @@
     renderStatic();
     tick();
     setInterval(tick, 300000);
+    setInterval(renderStatic, 60000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
