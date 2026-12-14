@@ -90,7 +90,7 @@
       el.setAttribute("role", "status");
       document.body.insertBefore(el, document.body.firstChild);
     }
-    el.innerHTML = html;
+    if (el.innerHTML !== html) el.innerHTML = html; // skip identical writes so screen readers don't repeat it
     if (!s.fallback) live = true;
   }
   // Fixed lines, used until live numbers have been shown and whenever the chain can't be read.
