@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/project-silt/silt",
-  "commit": "c654b5893822c993c5557feed0990c7961bf3642",
+  "commit": "330f4c6c797a3637b474fc923bb4930c938398d7",
   "source_path": "docs/site",
-  "tree": "3c9550cfddf18a5fe7273eb66748edc1482c7224",
+  "tree": "3eb2ae4bd153d0194e94770197c7ff209ede78a3",
   "file_count": 211,
-  "files_sha256": "3a284341770d62e329c6d9ea8751f04673f28c4351e723035a83f5706ae9bb54"
+  "files_sha256": "af2d7baa5f623d267d1c7ca42111613140d9e5e7af1f99d8be10b6038d38d56c"
 }
