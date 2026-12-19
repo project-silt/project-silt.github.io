@@ -54,8 +54,19 @@
       return rates.length ? median(rates) : null;
     });
   }
+  // On the new chain, "Staking is live" waits for its first finalized block (the chain's own number 1 or more).
+  function readFinalized(s) {
+    return rpc([{ jsonrpc: "2.0", id: 1, method: "chain_getFinalizedHead", params: [] }]).then(function (a) {
+      return rpc([{ jsonrpc: "2.0", id: 1, method: "chain_getHeader", params: [ok(a[0])] }]);
+    }).then(function (h) {
+      s.finalized = parseInt(ok(h[0]).number, 16);
+      return s;
+    });
+  }
   function read() {
     return readHead().then(function (s) {
+      // If the finalized block can't be read, never claim "live" and never keep a stale old-chain count.
+      if (s.genesis !== OLD_GENESIS) return readFinalized(s).catch(function () { s.finalized = 0; return s; });
       // Only the old chain, still counting down, needs a block-time estimate.
       if (haveAvg || s.genesis !== OLD_GENESIS || s.height >= LAST_MINED) return s;
       return readAverage(s).then(function (v) { avgMs = v; haveAvg = true; return s; });
@@ -76,7 +87,9 @@
     } else if (!isFinite(s.height) || s.height < 0) {
       return;
     } else if (s.genesis !== OLD_GENESIS) {
-      html = "Staking is live. <a href=\"" + STAKE + "\">Stake SILT →</a>";
+      html = s.finalized >= 1
+        ? "Staking is live. <a href=\"" + STAKE + "\">Stake SILT →</a>"
+        : "Mining has ended. Staking starts shortly. <a href=\"" + STAKE + "\">Stake on day one →</a>";
     } else if (s.height >= LAST_MINED) {
       html = "Mining has ended. Staking starts shortly. <a href=\"" + STAKE + "\">Stake on day one →</a>";
     } else {
