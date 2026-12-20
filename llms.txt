@@ -66,8 +66,8 @@ Bittensor and Subtensor (Opentensor Foundation, Apache-2.0); Stellar (order book
 
 ### The first Silt chain
 
-- [The first Silt chain](https://siltnetwork.org/docs/archive-v1.html): mining pages, node notes and older tools for the first Silt chain.
-- [Mine SILT](https://siltnetwork.org/docs/join.html): how to mine on the first Silt chain until staking takes over.
+- [The first Silt chain](https://siltnetwork.org/docs/archive-v1.html): history of the first Silt chain, which ended at block 400,000: how mining worked, node notes and older tools.
+- [How mining worked](https://siltnetwork.org/docs/join.html): archive. SILT was mined on the first Silt chain until block 400,000; mining ended there.
 - [Node notes (v47)](https://siltnetwork.org/docs/archive-v47-node.html): v47 heights, upgrades and checkpoints.
 - [siltcli for Silt v1](https://siltnetwork.org/docs/siltcli.html): the founding command-line tool.
 - [Wallet 3 and accounts from the mined chain](https://siltnetwork.org/docs/archive-wallet-3.html): moving an account from the mined chain to the new wallet.
