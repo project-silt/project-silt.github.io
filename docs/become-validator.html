@@ -40,7 +40,7 @@
 <p><strong>Make the seat key.</strong> On the node's machine, stop the node and run:</p>
 <pre><code>node-subtensor seat-key generate --seat-keystore-path &lt;folder&gt;
 </code></pre>
-<p>It prints a <code>key_hash</code> and a <code>public</code> key. Copy both. The folder holds your key and must be owned by, and writable by, the user that runs the node. Don't back up or copy the key folder. If the host or the folder is lost, make a new key on the new host and register it again (steps 2 to 4). Never run a copy of a key folder: a copy can sign twice, and signing twice gets the key banned.</p>
+<p>It prints a <code>key_hash</code> and a <code>public</code> key. Copy both. The folder holds your key and must be owned by, and writable by, the user that runs the node. Don't back up or copy the key folder. If the host or the folder is lost, make a new key on the new host and register it again (steps 2 to 4). Never run a copy of a key folder: a copy can sign twice, and signing twice gets the key banned. Also never restore a validator's machine from a snapshot or backup (for example a droplet snapshot). A restored machine can sign again in rounds it already voted in. If the machine is lost, make a new key on a new host instead.</p>
 </li>
 <li>
 <p><strong>Make the proof of possession.</strong> On any computer with siltcli set up with your account, run:</p>
