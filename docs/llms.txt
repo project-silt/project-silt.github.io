@@ -1,6 +1,6 @@
 # Silt
 
-> Silt is a universal incentive layer: a blockchain where anyone can create a subnet that pays people for a kind of work in its own token (alpha). SILT is the native token. It pays for chain security and is the quote currency for every alpha. Silt secures the chain with nominated proof of stake, modeled on Polkadot. Until Silt goes live, everything can be tried on the testnet.
+> Silt is a universal incentive layer: a blockchain where anyone can create a subnet that pays people for a kind of work in its own token (alpha). SILT is the native token. It pays for chain security and is the quote currency for every alpha. Silt secures the chain with nominated proof of stake, modeled on Polkadot. Everything can also be tried on the testnet.
 
 Facts as of December 19, 2026. Features that are not built yet are marked "being built".
 
