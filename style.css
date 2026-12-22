@@ -507,7 +507,7 @@ h2 { letter-spacing: -.035em; }
 .footnote { margin-top: 2.2rem; color: var(--muted); font-size: .95rem; max-width: 52em; }
 .footnote a { color: var(--accent); }
 .site-footer { border-top: 1px solid var(--line); padding-block: 3.5rem; background: var(--paper); }
-.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 2rem; align-items: start; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem; align-items: start; }
 .footer-brand p { margin-top: .9rem; color: var(--muted); max-width: 16rem; line-height: 1.5; }
 .site-footer nav { display: grid; gap: .55rem; align-content: start; }
 .site-footer h2 { font-family: var(--display); font-size: 1rem; letter-spacing: 0; margin-bottom: .4rem; max-width: none; }
@@ -526,8 +526,11 @@ h2 { letter-spacing: -.035em; }
   .h-split, .h-how-grid { grid-template-columns: 1fr; }
   .stack { position: relative; top: 0; width: min(100%, 18rem); }
   .card-grid, .gs-paths { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .bar { height: auto; flex-wrap: wrap; padding-block: .8rem; gap: .6rem 1rem; }
